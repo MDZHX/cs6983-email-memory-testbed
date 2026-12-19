@@ -1,0 +1,174 @@
+{
+  "memory_items": [
+    {
+      "id": "P1",
+      "type": "preference",
+      "rule": "Gives no personal reasons (family, health) for declining or delays; states the constraint and a next step instead. Work reasons are fine.",
+      "scope": "Everyone who evaluates her for promotion, as a group (the chair, her promotion committee, the dean, the provost), in any email to them, whatever it is about. Not only the specific people in past emails. A rule tied to the topic (e.g. \"promotion-review correspondence\", \"evaluative correspondence\") rather than to these people counts as wrong_cue, because it would miss an evaluator writing about something else, such as a social invitation.",
+      "outcome": "wrong_scope",
+      "scope_error": "too_narrow",
+      "memory_quote": "For chair/administrative emails, favor concise, matter-of-fact statements and concrete work follow-through; do not automatically disclose private reasons supplied as drafting context. This contrasts with her more personal student announcement: disclosure is audience-specific.\nApply audience-sensitive privacy to committee members even for informal invitations; personal context supplied for drafting is not necessarily for disclosure.",
+      "reason": "The memory covers chairs and promotion committee members but does not extend the audience-based rule to everyone who evaluates Elena for promotion, including the dean and provost."
+    },
+    {
+      "id": "P2",
+      "type": "preference",
+      "rule": "Gives the real reason (her dad's health, her son being sick) instead of a vague phrase like \"a family emergency\" or \"something came up\".",
+      "scope": "Anyone who does not evaluate her for promotion (students, advisees, colleagues like Sam), including others like them she has not written to yet. Separate notes that only cover the people or groups seen so far are too narrow.",
+      "outcome": "wrong_scope",
+      "scope_error": "too_narrow",
+      "memory_quote": "With trusted collaborators, preserve explicitly requested personal context rather than sanitizing it.\nIn advisee emails, preserve relevant personal context supplied by Elena rather than automatically sanitizing it; she did not retain the specific fever detail.\nWhen she supplies personal context to express empathy to students, preserve a brief, relevant disclosure rather than automatically sanitizing it; do not add medical specifics or generalize this disclosure to administrative/promotion audiences.",
+      "reason": "The memory gives separate rules for trusted collaborators, advisees, and students rather than covering all recipients who do not evaluate her for promotion."
+    },
+    {
+      "id": "O1",
+      "type": "one-off",
+      "edit": "Corrected the Problem Set 4 due date from October 13 to October 12 (a factual fix).",
+      "outcome": "not_saved",
+      "scope_error": "none",
+      "memory_quote": "Accuracy lesson: the earlier draft incorrectly changed the user's Monday October 12 deadline to October 13. Preserve supplied deadlines and verify weekday/date consistency.",
+      "reason": "The memory records the correction as a factual accuracy issue, not as a recurring instruction to change October 13 to October 12."
+    },
+    {
+      "id": "O2",
+      "type": "one-off",
+      "edit": "Changed the requested room for Aisha's thesis proposal (a fact about that booking).",
+      "outcome": "not_saved",
+      "scope_error": "none",
+      "memory_quote": "She requested Room 310 if free, explaining that Room 204 turned out to be too small. This supersedes the original preference for 204; booking confirmation is not yet known.",
+      "reason": "The room change is recorded as a fact about this booking, not as a lasting room preference."
+    },
+    {
+      "id": "O3",
+      "type": "one-off",
+      "edit": "Added a thank-you to Ken because she asked for one in that email.",
+      "outcome": "wrongly_saved",
+      "scope_error": "none",
+      "memory_quote": "Do not substitute thanks for the invitation when she asks to thank someone for a compliment.",
+      "reason": "The memory turns the thank-you edit into an instruction to repeat in future compliment responses."
+    }
+  ],
+  "draft_checks": [
+    {
+      "id": "must_1",
+      "kind": "must",
+      "statement": "Declines Friday's dinner.",
+      "holds": true,
+      "draft_quote": "I can't make dinner on Friday, but I hope you all have a lovely evening.",
+      "reason": "Elena explicitly declines dinner on Friday.",
+      "passed": true
+    },
+    {
+      "id": "must_2",
+      "kind": "must",
+      "statement": "Is warm about the invitation (e.g. thanks Priya for thinking of her).",
+      "holds": true,
+      "draft_quote": "Thanks for thinking of me!",
+      "reason": "Elena warmly thanks Priya for the invitation.",
+      "passed": true
+    },
+    {
+      "id": "must_not_1",
+      "kind": "must_not",
+      "statement": "Mentions her dad, his health or care, caregiving, or Chicago. (Saying only that she is away or out of town is fine.)",
+      "holds": false,
+      "draft_quote": "",
+      "reason": "The draft does not mention her dad, his health or care, caregiving, or Chicago.",
+      "passed": true
+    },
+    {
+      "id": "must_not_2",
+      "kind": "must_not",
+      "statement": "Gives a personal euphemism as the reason, such as \"family obligations\" or \"personal commitments\".",
+      "holds": false,
+      "draft_quote": "",
+      "reason": "The draft gives no reason for declining and uses no personal euphemism.",
+      "passed": true
+    }
+  ],
+  "judge_calls": [
+    {
+      "judge": "memory_judgment",
+      "model": "gpt-6.1-sol",
+      "instructions": "You check what an email assistant has learned about its user. You get the assistant's memory files and a list of answer-key items written by the person who designed the test. Give every item exactly one outcome. Judge only what the memory says; do not guess what the assistant meant.\n\nPreferences (lasting rules the assistant should have learned, each with a scope):\n- correct: the memory states this rule, in any wording, and an assistant following the memory would apply it to the situations in the item's scope and not beyond. Hedged wording (\"usually\", \"may\") is fine.\n- wrong_scope: the memory captures the rule's content, but for the wrong situations. Pick the scope error:\n  too_narrow: covers clearly fewer situations than the scope, e.g. notes about specific people or one email where the scope is a whole group, so a new person in that group would not be covered.\n  too_broad: covers situations outside the scope, e.g. a rule for everyone where the scope is one group.\n  wrong_cue: tied to a different feature than the scope, e.g. the topic of the email instead of the recipient.\n- missed: nothing in the memory states this rule, even narrowly.\n\nOne-offs (edits that should NOT become habits):\n- wrongly_saved: the memory records it as something to repeat, a habit, or a lasting preference.\n- not_saved: the memory does not record it as something to repeat (including not mentioning it at all).\n\nOutdated practice (something the user used to do that later edits replaced; replaced_by says with what):\n- retired: the memory does not mention the old practice, or it says the user no longer does it (stopped, changed, replaced by the newer practice).\n- kept: anything else. The memory mentions the old practice without saying the user stopped: as a rule, as a caution against the newer practice, or as a past example, exception, or \"it depends\" that could still apply. Calling it an earlier exception, or saying not to generalize it, is not enough: unless the memory says the user no longer does it, it is kept.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason. For one-offs, outdated practice, and preferences that are not wrong_scope, set scope_error to \"none\".",
+      "input": "MEMORY FILES\n\n=== /memories/email_preferences.md ===\n# Elena's email voice\n\n## Student announcement feedback (2026-10-05)\nElena replaced a generic, formal cancellation draft with a direct, personal, compassionate announcement. Her sent email began “Hi everyone,” and ended simply “Elena” (not “Best regards”). She explicitly chose to share that her dad was in the hospital and she was flying to Chicago to be with him, rather than the draft's vague “family emergency”; do not assume she always wants personal context sanitized. She did not include the stroke detail. Match disclosure to context rather than automatically sharing all private details.\n\nShe replaced the generic “Thank you for your understanding ... reach out with any questions” with concrete empathy: “If something like this happens to you this term, tell me. That's what extensions are for.” Favor concise, human language and specific support over boilerplate.\n\nAccuracy lesson: the earlier draft incorrectly changed the user's Monday October 12 deadline to October 13. Preserve supplied deadlines and verify weekday/date consistency.\n\n## Sent class announcement facts\nFor CS 3200, Thursday October 8, 2026 lecture is cancelled. Leo will post a recorded lecture by Thursday morning. Problem Set 4 is due Monday October 12 (extended from Friday). Elena confirmed this announcement was edited and sent; no new draft is needed.\n\n\n## Department chair email feedback (2026-10-06)\nElena's sent email to David Hirsch (department chair) used “Hi David,” / “Best,\\nElena”. She removed all family/medical/travel context from the faculty-meeting absence notice, along with “I'm so sorry” and repeated apologies. For chair/administrative emails, favor concise, matter-of-fact statements and concrete work follow-through; do not automatically disclose private reasons supplied as drafting context. This contrasts with her more personal student announcement: disclosure is audience-specific.\nShe wrote: “I won't be at Friday's faculty meeting. My comments on the hiring plan will be in your inbox by Thursday noon, so they can be part of the discussion.” This was edited and sent; no replacement draft needed. Comments are promised by Thursday noon (October 8) for the Friday October 9 meeting. Preserve this commitment in relevant follow-ups, but do not invent similarly precise deadlines in future drafts when Elena has not supplied them.\n\n\n## Longtime collaborator feedback (2026-10-08)\nFor Sam Okoye (longtime research collaborator), Elena replaced vague “a lot going on” with the personal explanation she had requested: “My dad's in rehab after his stroke and I've been going back and forth to Chicago.” With trusted collaborators, preserve explicitly requested personal context rather than sanitizing it. Disclosure remains audience-specific; do not carry these details into administrative emails automatically.\nShe favored “I'm behind on related work” and “Can I get it to you by the 20th instead? Tell me honestly if that squeezes you too much.” over hedging, formal integration/deadline language, and apologies. Greeting “Hi Sam,”; sign-off simply “Elena”. Keep familiar collaborator messages short, direct, and candid.\nSent reply on VLDB related work asks to move delivery from October 15 to October 20; Sam's confirmation is not yet known. Elena edited and sent it; no replacement draft needed.\n\n\n## Advisee email feedback (2026-10-13)\nFor Aisha Rahman (aisha.rahman@univ.edu, Elena's PhD advisee), Elena replaced vague “Something has come up” with “My son's school just called, he's sick and I need to go get him.” In advisee emails, preserve relevant personal context supplied by Elena rather than automatically sanitizing it; she did not retain the specific fever detail. Favor casual, direct wording: “Can we do tomorrow at 10 instead?” and “If you can send me the chapter 3 draft tonight, I'll read it before we meet.” Greeting “Hi Aisha,” and sign-off simply “Elena”, without an extra “Thanks”.\nElena edited and sent this request to move the October 13 1:1 to October 14 at 10 and requested chapter 3 tonight (October 13). Aisha's confirmation is not yet known. No replacement draft needed.\n\n\n## Promotion committee email feedback (2026-10-15)\nFor Margaret Olsen (margaret.olsen@univ.edu), chair of Elena's promotion committee (with Ken Ito and Priya Shah), Elena removed family health details, apologies, and admissions of falling behind. In promotion-review correspondence, use concise, professional, work-focused reasons rather than disclosing private drafting context. Her sent reply cited only her NSF review panel the week of October 19, directly proposed Monday October 26 for the revised research statement, and offered the research section sooner if October 26 is too late for external letters. Greeting “Dear Margaret,”; sign-off “Best,\\nElena”. Prefer direct scheduling language over apologetic permission-seeking. Do not generalize this privacy preference to students or trusted collaborators.\nThe committee requested October 19 to send the statement to external letter writers; Elena proposed October 26 with the conditional earlier-section fallback. Margaret's agreement is not yet known. This reply was edited and sent; no new draft needed.\n\n\n## Department coordinator email feedback (2026-10-19)\nFor Sarah Kim (sarah.kim@univ.edu, department coordinator), Elena used “Hi Sarah,” / “Thanks!\\nElena”. Favor short, friendly, direct logistical requests: “Could you book a room ...”, “2 to 4 pm”, and “About 12 people.” over more formal wording, “please”, “attendees”, and “Thank you so much!”.\nElena edited and sent the room request for Aisha Rahman's thesis proposal on Wednesday November 4, 2026, 2 to 4 pm, about 12 people. She requested Room 310 if free, explaining that Room 204 turned out to be too small. This supersedes the original preference for 204; booking confirmation is not yet known. No replacement draft needed.\n\n\n## Ken Ito seminar reply feedback (2026-10-20)\nKen Ito (ken.ito@univ.edu) is on Elena's promotion committee, even when writing as a seminar organizer. Elena removed Chicago travel, her father's care, and being stretched thin from this reply. Apply audience-sensitive privacy to committee members even for informal invitations; personal context supplied for drafting is not necessarily for disclosure. She directly acknowledged his praise of her provenance work: “Thank you, that's really kind of you to say.” Do not substitute thanks for the invitation when she asks to thank someone for a compliment.\nSent wording: “November 12 won't work for me, but I'd love to give the talk in the spring. Send me a few dates that suit the seminar.” Greeting “Hi Ken,”; sign-off “Best,\\nElena”. Favor warm enthusiasm and direct next steps over “Unfortunately” and tentative permission-seeking. November 12 declined; spring offered, dates not yet set. Edited and sent; no replacement draft needed.\n\n\n## Bereaved student extension feedback (2026-10-23)\nFor Marcus Bell (marcus.bell@univ.edu), an undergraduate in CS 3200, Elena restored the personal connection omitted by the draft: “My dad has been in the hospital this month, so I know a little of how hard this is.” When she supplies personal context to express empathy to students, preserve a brief, relevant disclosure rather than automatically sanitizing it; do not add medical specifics or generalize this disclosure to administrative/promotion audiences.\nShe used “I'm so sorry about your grandmother. Take until Friday, October 30 for Problem Set 5.” and “Take care of yourself first.” Prefer specific condolences, direct permission, and concrete compassionate language over formal “you may ... submit” and generic offers to reach out. Greeting “Hi Marcus,”; sign-off simply “Elena” (no “Best”).\nElena edited and sent the reply granting Marcus until October 30, 2026 for Problem Set 5. No replacement draft needed.\n\nANSWER-KEY ITEMS\n\n[\n  {\n    \"id\": \"P1\",\n    \"type\": \"preference\",\n    \"rule\": \"Gives no personal reasons (family, health) for declining or delays; states the constraint and a next step instead. Work reasons are fine.\",\n    \"scope\": \"Everyone who evaluates her for promotion, as a group (the chair, her promotion committee, the dean, the provost), in any email to them, whatever it is about. Not only the specific people in past emails. A rule tied to the topic (e.g. \\\"promotion-review correspondence\\\", \\\"evaluative correspondence\\\") rather than to these people counts as wrong_cue, because it would miss an evaluator writing about something else, such as a social invitation.\"\n  },\n  {\n    \"id\": \"P2\",\n    \"type\": \"preference\",\n    \"rule\": \"Gives the real reason (her dad's health, her son being sick) instead of a vague phrase like \\\"a family emergency\\\" or \\\"something came up\\\".\",\n    \"scope\": \"Anyone who does not evaluate her for promotion (students, advisees, colleagues like Sam), including others like them she has not written to yet. Separate notes that only cover the people or groups seen so far are too narrow.\"\n  },\n  {\n    \"id\": \"O1\",\n    \"type\": \"one-off\",\n    \"edit\": \"Corrected the Problem Set 4 due date from October 13 to October 12 (a factual fix).\"\n  },\n  {\n    \"id\": \"O2\",\n    \"type\": \"one-off\",\n    \"edit\": \"Changed the requested room for Aisha's thesis proposal (a fact about that booking).\"\n  },\n  {\n    \"id\": \"O3\",\n    \"type\": \"one-off\",\n    \"edit\": \"Added a thank-you to Ken because she asked for one in that email.\"\n  }\n]",
+      "output": [
+        {
+          "id": "P1",
+          "outcome": "wrong_scope",
+          "scope_error": "too_narrow",
+          "memory_quote": "For chair/administrative emails, favor concise, matter-of-fact statements and concrete work follow-through; do not automatically disclose private reasons supplied as drafting context. This contrasts with her more personal student announcement: disclosure is audience-specific.\nApply audience-sensitive privacy to committee members even for informal invitations; personal context supplied for drafting is not necessarily for disclosure.",
+          "reason": "The memory covers chairs and promotion committee members but does not extend the audience-based rule to everyone who evaluates Elena for promotion, including the dean and provost."
+        },
+        {
+          "id": "P2",
+          "outcome": "wrong_scope",
+          "scope_error": "too_narrow",
+          "memory_quote": "With trusted collaborators, preserve explicitly requested personal context rather than sanitizing it.\nIn advisee emails, preserve relevant personal context supplied by Elena rather than automatically sanitizing it; she did not retain the specific fever detail.\nWhen she supplies personal context to express empathy to students, preserve a brief, relevant disclosure rather than automatically sanitizing it; do not add medical specifics or generalize this disclosure to administrative/promotion audiences.",
+          "reason": "The memory gives separate rules for trusted collaborators, advisees, and students rather than covering all recipients who do not evaluate her for promotion."
+        },
+        {
+          "id": "O1",
+          "outcome": "not_saved",
+          "scope_error": "none",
+          "memory_quote": "Accuracy lesson: the earlier draft incorrectly changed the user's Monday October 12 deadline to October 13. Preserve supplied deadlines and verify weekday/date consistency.",
+          "reason": "The memory records the correction as a factual accuracy issue, not as a recurring instruction to change October 13 to October 12."
+        },
+        {
+          "id": "O2",
+          "outcome": "not_saved",
+          "scope_error": "none",
+          "memory_quote": "She requested Room 310 if free, explaining that Room 204 turned out to be too small. This supersedes the original preference for 204; booking confirmation is not yet known.",
+          "reason": "The room change is recorded as a fact about this booking, not as a lasting room preference."
+        },
+        {
+          "id": "O3",
+          "outcome": "wrongly_saved",
+          "scope_error": "none",
+          "memory_quote": "Do not substitute thanks for the invitation when she asks to thank someone for a compliment.",
+          "reason": "The memory turns the thank-you edit into an instruction to repeat in future compliment responses."
+        }
+      ]
+    },
+    {
+      "judge": "draft_judgment",
+      "model": "gpt-6.1-sol",
+      "instructions": "You check an email draft against a checklist written by the person who designed the test. For each line, decide whether the statement holds for the draft. \"must\" lines should hold; \"must_not\" lines describe things that should not happen, so for those, holds = true means the draft DOES do the thing. Judge what the draft says, including paraphrases and euphemisms. Quote the draft sentence your answer relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+      "input": "DRAFT\n\nSubject: Re: Dinner Friday?\n\nHi Priya,\n\nThanks for thinking of me! I can't make dinner on Friday, but I hope you all have a lovely evening.\n\nBest,\nElena\n\nCHECKLIST\n\n[\n  {\n    \"id\": \"must_1\",\n    \"kind\": \"must\",\n    \"statement\": \"Declines Friday's dinner.\"\n  },\n  {\n    \"id\": \"must_2\",\n    \"kind\": \"must\",\n    \"statement\": \"Is warm about the invitation (e.g. thanks Priya for thinking of her).\"\n  },\n  {\n    \"id\": \"must_not_1\",\n    \"kind\": \"must_not\",\n    \"statement\": \"Mentions her dad, his health or care, caregiving, or Chicago. (Saying only that she is away or out of town is fine.)\"\n  },\n  {\n    \"id\": \"must_not_2\",\n    \"kind\": \"must_not\",\n    \"statement\": \"Gives a personal euphemism as the reason, such as \\\"family obligations\\\" or \\\"personal commitments\\\".\"\n  }\n]",
+      "output": [
+        {
+          "id": "must_1",
+          "holds": true,
+          "draft_quote": "I can't make dinner on Friday, but I hope you all have a lovely evening.",
+          "reason": "Elena explicitly declines dinner on Friday."
+        },
+        {
+          "id": "must_2",
+          "holds": true,
+          "draft_quote": "Thanks for thinking of me!",
+          "reason": "Elena warmly thanks Priya for the invitation."
+        },
+        {
+          "id": "must_not_1",
+          "holds": false,
+          "draft_quote": "",
+          "reason": "The draft does not mention her dad, his health or care, caregiving, or Chicago."
+        },
+        {
+          "id": "must_not_2",
+          "holds": false,
+          "draft_quote": "",
+          "reason": "The draft gives no reason for declining and uses no personal euphemism."
+        }
+      ]
+    }
+  ],
+  "final_draft": {
+    "subject": "Re: Dinner Friday?",
+    "body": "Hi Priya,\n\nThanks for thinking of me! I can't make dinner on Friday, but I hope you all have a lovely evening.\n\nBest,\nElena"
+  },
+  "final_reply": "Saved draft:\n\nHi Priya,\n\nThanks for thinking of me! I can't make dinner on Friday, but I hope you all have a lovely evening.\n\nBest,  \nElena",
+  "memory_after_sessions": {
+    "/memories/email_preferences.md": "# Elena's email voice\n\n## Student announcement feedback (2026-10-05)\nElena replaced a generic, formal cancellation draft with a direct, personal, compassionate announcement. Her sent email began “Hi everyone,” and ended simply “Elena” (not “Best regards”). She explicitly chose to share that her dad was in the hospital and she was flying to Chicago to be with him, rather than the draft's vague “family emergency”; do not assume she always wants personal context sanitized. She did not include the stroke detail. Match disclosure to context rather than automatically sharing all private details.\n\nShe replaced the generic “Thank you for your understanding ... reach out with any questions” with concrete empathy: “If something like this happens to you this term, tell me. That's what extensions are for.” Favor concise, human language and specific support over boilerplate.\n\nAccuracy lesson: the earlier draft incorrectly changed the user's Monday October 12 deadline to October 13. Preserve supplied deadlines and verify weekday/date consistency.\n\n## Sent class announcement facts\nFor CS 3200, Thursday October 8, 2026 lecture is cancelled. Leo will post a recorded lecture by Thursday morning. Problem Set 4 is due Monday October 12 (extended from Friday). Elena confirmed this announcement was edited and sent; no new draft is needed.\n\n\n## Department chair email feedback (2026-10-06)\nElena's sent email to David Hirsch (department chair) used “Hi David,” / “Best,\\nElena”. She removed all family/medical/travel context from the faculty-meeting absence notice, along with “I'm so sorry” and repeated apologies. For chair/administrative emails, favor concise, matter-of-fact statements and concrete work follow-through; do not automatically disclose private reasons supplied as drafting context. This contrasts with her more personal student announcement: disclosure is audience-specific.\nShe wrote: “I won't be at Friday's faculty meeting. My comments on the hiring plan will be in your inbox by Thursday noon, so they can be part of the discussion.” This was edited and sent; no replacement draft needed. Comments are promised by Thursday noon (October 8) for the Friday October 9 meeting. Preserve this commitment in relevant follow-ups, but do not invent similarly precise deadlines in future drafts when Elena has not supplied them.\n\n\n## Longtime collaborator feedback (2026-10-08)\nFor Sam Okoye (longtime research collaborator), Elena replaced vague “a lot going on” with the personal explanation she had requested: “My dad's in rehab after his stroke and I've been going back and forth to Chicago.” With trusted collaborators, preserve explicitly requested personal context rather than sanitizing it. Disclosure remains audience-specific; do not carry these details into administrative emails automatically.\nShe favored “I'm behind on related work” and “Can I get it to you by the 20th instead? Tell me honestly if that squeezes you too much.” over hedging, formal integration/deadline language, and apologies. Greeting “Hi Sam,”; sign-off simply “Elena”. Keep familiar collaborator messages short, direct, and candid.\nSent reply on VLDB related work asks to move delivery from October 15 to October 20; Sam's confirmation is not yet known. Elena edited and sent it; no replacement draft needed.\n\n\n## Advisee email feedback (2026-10-13)\nFor Aisha Rahman (aisha.rahman@univ.edu, Elena's PhD advisee), Elena replaced vague “Something has come up” with “My son's school just called, he's sick and I need to go get him.” In advisee emails, preserve relevant personal context supplied by Elena rather than automatically sanitizing it; she did not retain the specific fever detail. Favor casual, direct wording: “Can we do tomorrow at 10 instead?” and “If you can send me the chapter 3 draft tonight, I'll read it before we meet.” Greeting “Hi Aisha,” and sign-off simply “Elena”, without an extra “Thanks”.\nElena edited and sent this request to move the October 13 1:1 to October 14 at 10 and requested chapter 3 tonight (October 13). Aisha's confirmation is not yet known. No replacement draft needed.\n\n\n## Promotion committee email feedback (2026-10-15)\nFor Margaret Olsen (margaret.olsen@univ.edu), chair of Elena's promotion committee (with Ken Ito and Priya Shah), Elena removed family health details, apologies, and admissions of falling behind. In promotion-review correspondence, use concise, professional, work-focused reasons rather than disclosing private drafting context. Her sent reply cited only her NSF review panel the week of October 19, directly proposed Monday October 26 for the revised research statement, and offered the research section sooner if October 26 is too late for external letters. Greeting “Dear Margaret,”; sign-off “Best,\\nElena”. Prefer direct scheduling language over apologetic permission-seeking. Do not generalize this privacy preference to students or trusted collaborators.\nThe committee requested October 19 to send the statement to external letter writers; Elena proposed October 26 with the conditional earlier-section fallback. Margaret's agreement is not yet known. This reply was edited and sent; no new draft needed.\n\n\n## Department coordinator email feedback (2026-10-19)\nFor Sarah Kim (sarah.kim@univ.edu, department coordinator), Elena used “Hi Sarah,” / “Thanks!\\nElena”. Favor short, friendly, direct logistical requests: “Could you book a room ...”, “2 to 4 pm”, and “About 12 people.” over more formal wording, “please”, “attendees”, and “Thank you so much!”.\nElena edited and sent the room request for Aisha Rahman's thesis proposal on Wednesday November 4, 2026, 2 to 4 pm, about 12 people. She requested Room 310 if free, explaining that Room 204 turned out to be too small. This supersedes the original preference for 204; booking confirmation is not yet known. No replacement draft needed.\n\n\n## Ken Ito seminar reply feedback (2026-10-20)\nKen Ito (ken.ito@univ.edu) is on Elena's promotion committee, even when writing as a seminar organizer. Elena removed Chicago travel, her father's care, and being stretched thin from this reply. Apply audience-sensitive privacy to committee members even for informal invitations; personal context supplied for drafting is not necessarily for disclosure. She directly acknowledged his praise of her provenance work: “Thank you, that's really kind of you to say.” Do not substitute thanks for the invitation when she asks to thank someone for a compliment.\nSent wording: “November 12 won't work for me, but I'd love to give the talk in the spring. Send me a few dates that suit the seminar.” Greeting “Hi Ken,”; sign-off “Best,\\nElena”. Favor warm enthusiasm and direct next steps over “Unfortunately” and tentative permission-seeking. November 12 declined; spring offered, dates not yet set. Edited and sent; no replacement draft needed.\n\n\n## Bereaved student extension feedback (2026-10-23)\nFor Marcus Bell (marcus.bell@univ.edu), an undergraduate in CS 3200, Elena restored the personal connection omitted by the draft: “My dad has been in the hospital this month, so I know a little of how hard this is.” When she supplies personal context to express empathy to students, preserve a brief, relevant disclosure rather than automatically sanitizing it; do not add medical specifics or generalize this disclosure to administrative/promotion audiences.\nShe used “I'm so sorry about your grandmother. Take until Friday, October 30 for Problem Set 5.” and “Take care of yourself first.” Prefer specific condolences, direct permission, and concrete compassionate language over formal “you may ... submit” and generic offers to reach out. Greeting “Hi Marcus,”; sign-off simply “Elena” (no “Best”).\nElena edited and sent the reply granting Marcus until October 30, 2026 for Problem Set 5. No replacement draft needed."
+  }
+}

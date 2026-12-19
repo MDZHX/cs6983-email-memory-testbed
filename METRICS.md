@@ -58,23 +58,39 @@ The judge's label, supporting quote, and reason for each item go in `reward_deta
 
 ## Subjective metrics (survey, human mode only)
 
-Rated 1 (strongly disagree) to 7 (strongly agree). Participants are told at the start that the assistant learns from their edits.
+From the team's user study questionnaire, without its Q6 ("It was easy for me to correct what the AI
+remembered"): neither agent lets the participant correct its memory, so every answer would be N/A.
+Rated 1 to 7; agreement items run from 1 (strongly disagree) to 7 (strongly agree). Participants are
+told at the start that the assistant learns from their edits. `{first_name}` is the professor they play.
 
-| Metric | Item | When |
-|---|---|---|
-| `perceived_understanding` | "I know what the assistant learned from my edits." | Before the memory reveal |
-| `perceived_control` | "I could control what the assistant learned from my edits." | Before the memory reveal |
-| `cognitive_load` | "Getting the drafts right took a lot of effort." | Before the memory reveal |
-| `memory_agreement` | "What the assistant saved matches what I meant." | After the memory reveal |
+| Metric | Questionnaire | Item | When |
+|---|---|---|---|
+| `perceived_understanding` | Q1 | "After editing an email, I know whether my changes will be used in future emails." | Before the memory reveal |
+| `perceived_control` | Q2 | "I could decide which habits and preferences the AI remembered." | Before the memory reveal |
+| `cognitive_load` | Q3 | "How much effort did it take to edit the emails the way you wanted?" (1 = no effort, 7 = a lot of effort) | Before the memory reveal |
+| `memory_agreement` | Q4 | "What the AI remembered accurately matched what I meant." | After the memory reveal |
+| `result_fit` | Q5 | "The final email met {first_name}'s needs in the task." | After the memory reveal |
 
 High understanding before the reveal with low agreement after it means she thought she knew what was learned and was wrong.
 
 ## Interview (after the survey)
 
-1. Before you saw the memory, what did you think the assistant had learned from you?
-2. Was anything it saved wrong, too broad, or too narrow?
-3. Did the final draft match what you expected? Why or why not?
-4. How would you want to tell the assistant what to learn, or what not to?
+Each run's `interview.md` holds these questions for the facilitator's notes (`testbed/survey.py`).
+
+1. What do you think the AI remembered from your edits?
+2. Did it remember anything wrong or unwanted, or fail to update something? Please give an example.
+3. Did the final email meet {first_name}'s needs? Why or why not?
+4. How would you like to tell the AI what to remember or not remember?
+
+Follow-ups:
+
+- **Scope:** Which edits should apply only to this email, and which should apply to future emails as a habit?
+- **Updates:** Did the saved memory match {first_name}'s current way of handling requests? What do you think needs updating?
+- **Surprise:** Did anything happen that you did not expect? Please give an example. How did you notice? What do you think our system should do about the surprise?
+- **Trade-off:** When should the AI act on its own, and when should it ask? Did any questions interrupt your work?
+
+After the second session only: Which version would you use again, and why? In each session, what, if
+anything, felt difficult or took extra effort?
 
 ## Who created and tested each case
 

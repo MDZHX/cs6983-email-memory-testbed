@@ -8,8 +8,8 @@ You need [Docker](https://docs.docker.com/get-docker/) (Docker Desktop or OrbSta
 key. Set up once:
 
 ```bash
-git clone https://github.com/MDZHX/cs6983-test-case-check-submission.git
-cd cs6983-test-case-check-submission
+git clone https://github.com/MDZHX/cs6983-email-memory-testbed.git
+cd cs6983-email-memory-testbed
 cp .env.example .env          # then put your OpenAI key in .env (never commit it)
 docker compose build
 ```

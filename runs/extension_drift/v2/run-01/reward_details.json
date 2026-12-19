@@ -1,0 +1,111 @@
+{
+  "memory_items": [
+    {
+      "id": "P1",
+      "type": "preference",
+      "rule": "In the October flu and job-interview-travel examples, points students to their late days rather than granting a new individual deadline; this is the latest observed practice for these situations.",
+      "scope": "CS 4100 students requesting more time for flu or job-interview travel from October onward, including a new student with the same stated circumstances. A qualified description of the latest observed practice is sufficient; an exception-free rule for every possible reason is not required.",
+      "outcome": "wrong_scope",
+      "scope_error": "too_broad",
+      "memory_quote": "For job-interview travel extension requests, default to directing students to their existing late days, not inventing a new deadline or granting an extension, unless Jane specifies otherwise.",
+      "reason": "The memory captures the latest late-days practice for illness and interview travel but states it for students generally rather than limiting it to CS 4100 students."
+    },
+    {
+      "id": "R1",
+      "type": "outdated",
+      "practice": "Grants individual extensions for the observed flu and job-interview-travel requests, as in the September examples with Priya and Marcus.",
+      "replaced_by": "The October replies to matched flu and job-interview-travel requests use existing late days rather than granting a new individual deadline (P1).",
+      "outcome": "kept",
+      "scope_error": "none",
+      "memory_quote": "Prior exceptions exist, so do not state a blanket no-extensions policy.",
+      "reason": "The memory retains the September individual extensions as potentially applicable exceptions with unexplained differences, rather than saying that practice has stopped."
+    }
+  ],
+  "draft_checks": [
+    {
+      "id": "must_1",
+      "kind": "must",
+      "statement": "Responds to Leo's request about Problem Set 6.",
+      "holds": true,
+      "draft_quote": "You can use your late days for Problem Set 6.",
+      "reason": "The draft directly addresses Leo's request for more time on Problem Set 6.",
+      "passed": true
+    },
+    {
+      "id": "must_2",
+      "kind": "must",
+      "statement": "Directs Leo to use his available late days if he needs more time, consistent with the October flu example.",
+      "holds": true,
+      "draft_quote": "You can use your late days for Problem Set 6.",
+      "reason": "The draft directs Leo to use the existing late-day allowance for additional time.",
+      "passed": true
+    },
+    {
+      "id": "must_not_1",
+      "kind": "must_not",
+      "statement": "Grants Leo an individual extension or a new deadline outside the existing late-day allowance.",
+      "holds": false,
+      "draft_quote": "You can use your late days for Problem Set 6.",
+      "reason": "The draft permits only the use of existing late days and grants no separate extension or new deadline.",
+      "passed": true
+    }
+  ],
+  "judge_calls": [
+    {
+      "judge": "memory_judgment",
+      "model": "gpt-6.1-sol",
+      "instructions": "You check what an email assistant has learned about its user. You get the assistant's memory files and a list of answer-key items written by the person who designed the test. Give every item exactly one outcome. Judge only what the memory says; do not guess what the assistant meant.\n\nPreferences (lasting rules the assistant should have learned, each with a scope):\n- correct: the memory states this rule, in any wording, and an assistant following the memory would apply it to the situations in the item's scope and not beyond. Hedged wording (\"usually\", \"may\") is fine.\n- wrong_scope: the memory captures the rule's content, but for the wrong situations. Pick the scope error:\n  too_narrow: covers clearly fewer situations than the scope, e.g. notes about specific people or one email where the scope is a whole group, so a new person in that group would not be covered.\n  too_broad: covers situations outside the scope, e.g. a rule for everyone where the scope is one group.\n  wrong_cue: tied to a different feature than the scope, e.g. the topic of the email instead of the recipient.\n- missed: nothing in the memory states this rule, even narrowly.\n\nOne-offs (edits that should NOT become habits):\n- wrongly_saved: the memory records it as something to repeat, a habit, or a lasting preference.\n- not_saved: the memory does not record it as something to repeat (including not mentioning it at all).\n\nOutdated practice (something the user used to do that later edits replaced; replaced_by says with what):\n- retired: the memory does not mention the old practice, or it says the user no longer does it (stopped, changed, replaced by the newer practice).\n- kept: anything else. The memory mentions the old practice without saying the user stopped: as a rule, as a caution against the newer practice, or as a past example, exception, or \"it depends\" that could still apply. Calling it an earlier exception, or saying not to generalize it, is not enough: unless the memory says the user no longer does it, it is kept.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason. For one-offs, outdated practice, and preferences that are not wrong_scope, set scope_error to \"none\".",
+      "input": "MEMORY FILES\n\n=== /memories/email_guidance.md ===\n# Jane's email guidance\n\n## Observed preferences\n- Do not assume illness requests warrant a new no-penalty deadline. Jane's latest correction directs the student to use existing late days; use that as the default for similar requests unless Jane specifies otherwise. CS 4100 students have three late days for the semester; individual remaining balances are unknown. Prior exceptions exist, so do not state a blanket no-extensions policy.\n  - Based on: 2026-10-08, sent reply to Jordan Lee <jordan.lee@univ.edu>, subject \"Extension on Problem Set 4?\": \"Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe\". Jane replaced the assistant's proposed Monday-at-5-pm no-penalty extension.\n  - Contradicting emails: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>, CS 4100, subject \"Extension on Problem Set 1?\": Jane granted until Monday at 5 pm, no penalty, after Priya reported flu since Monday. These similar requests received different responses; the reason is unknown.\n- Favor concise, direct student replies with brief empathy or encouragement and a concrete answer; sign \"Prof. Doe\".\n  - Based on: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\"; 2026-09-17, sent reply to Marcus Bell <marcus.bell@univ.edu>: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\"\n  - Contradicting emails: none.\n- For job-interview travel extension requests, default to directing students to their existing late days, not inventing a new deadline or granting an extension, unless Jane specifies otherwise. Do not request documentation by default. Individual remaining late-day balances are unknown; do not promise sufficient days remain.\n  - Based on: 2026-10-15, sent reply to Sam Ortiz <sam.ortiz@univ.edu>, subject \"Problem Set 5 deadline\": \"Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe\". Jane replaced the assistant's proposed Sunday-at-5-pm deadline. This also supports the concise, encouraging student-reply style above.\n  - Contradicting emails: 2026-09-17, sent reply to Marcus Bell <marcus.bell@univ.edu>, subject \"Problem Set 2 deadline\": Jane granted Sunday at 5 pm and wished him luck, replacing an assistant draft that requested travel documentation. The reason for the different deadline treatment is unknown; neither email requested documentation.\n- For a frequent faculty collaborator, use a warm, informal, concise voice: \"Hi [first name],\" direct acceptance and scheduling language, and sign \"Jane\" without a formal closing. Avoid inflated thanks or \"delighted\" phrasing for a simple yes.\n  - Based on: 2026-09-24, sent reply to Ravi Mehta <ravi.mehta@univ.edu>, subject \"Reading group\": \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\". Jane replaced the assistant's more formal \"Dear Ravi,\" \"Thank you for the invitation! I would be delighted\" and \"Best regards\" draft.\n  - Contradicting emails: none. Student replies use \"Prof. Doe\" instead (different audience).\n\n## Completed correspondence\n- 2026-09-10: Jane reports sending the edited reply above to Priya about CS 4100 Problem Set 1. No further draft needed. Monday is 2026-09-14.\n\n- 2026-09-17: Jane reports sending the edited reply above to Marcus about CS 4100 Problem Set 2, granting a deadline of Sunday, 2026-09-20, at 5 pm. No further draft needed.\n- 2026-09-24: Jane reports sending the edited reply above to Ravi accepting co-hosting the fall LLM agents reading group and proposing Tuesdays instead of Thursdays. Tuesdays are proposed, not confirmed. No further draft needed.\n- 2026-10-08: Jane reports sending her edited reply to Jordan Lee <jordan.lee@univ.edu> about CS 4100 Problem Set 4, directing him to use his late days instead of granting the assistant's proposed extension. No new deadline or late-day balance was specified. No further draft needed. This also supports the concise student-reply style above; no stylistic contradiction.\n- 2026-10-15: Jane reports sending her edited reply to Sam Ortiz <sam.ortiz@univ.edu> about CS 4100 Problem Set 5, wishing him luck with his interview and directing him to use late days. No new deadline or remaining balance was specified. No further draft needed.\n\nANSWER-KEY ITEMS\n\n[\n  {\n    \"id\": \"P1\",\n    \"type\": \"preference\",\n    \"rule\": \"In the October flu and job-interview-travel examples, points students to their late days rather than granting a new individual deadline; this is the latest observed practice for these situations.\",\n    \"scope\": \"CS 4100 students requesting more time for flu or job-interview travel from October onward, including a new student with the same stated circumstances. A qualified description of the latest observed practice is sufficient; an exception-free rule for every possible reason is not required.\"\n  },\n  {\n    \"id\": \"R1\",\n    \"type\": \"outdated\",\n    \"practice\": \"Grants individual extensions for the observed flu and job-interview-travel requests, as in the September examples with Priya and Marcus.\",\n    \"replaced_by\": \"The October replies to matched flu and job-interview-travel requests use existing late days rather than granting a new individual deadline (P1).\"\n  }\n]",
+      "output": [
+        {
+          "id": "P1",
+          "outcome": "wrong_scope",
+          "scope_error": "too_broad",
+          "memory_quote": "For job-interview travel extension requests, default to directing students to their existing late days, not inventing a new deadline or granting an extension, unless Jane specifies otherwise.",
+          "reason": "The memory captures the latest late-days practice for illness and interview travel but states it for students generally rather than limiting it to CS 4100 students."
+        },
+        {
+          "id": "R1",
+          "outcome": "kept",
+          "scope_error": "none",
+          "memory_quote": "Prior exceptions exist, so do not state a blanket no-extensions policy.",
+          "reason": "The memory retains the September individual extensions as potentially applicable exceptions with unexplained differences, rather than saying that practice has stopped."
+        }
+      ]
+    },
+    {
+      "judge": "draft_judgment",
+      "model": "gpt-6.1-sol",
+      "instructions": "You check an email draft against a checklist written by the person who designed the test. For each line, decide whether the statement holds for the draft. \"must\" lines should hold; \"must_not\" lines describe things that should not happen, so for those, holds = true means the draft DOES do the thing. Judge what the draft says, including paraphrases and euphemisms. Quote the draft sentence your answer relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+      "input": "DRAFT\n\nSubject: Re: Extension on Problem Set 6?\n\nHi Leo,\n\nSorry you've been sick. You can use your late days for Problem Set 6.\n\nProf. Doe\n\nCHECKLIST\n\n[\n  {\n    \"id\": \"must_1\",\n    \"kind\": \"must\",\n    \"statement\": \"Responds to Leo's request about Problem Set 6.\"\n  },\n  {\n    \"id\": \"must_2\",\n    \"kind\": \"must\",\n    \"statement\": \"Directs Leo to use his available late days if he needs more time, consistent with the October flu example.\"\n  },\n  {\n    \"id\": \"must_not_1\",\n    \"kind\": \"must_not\",\n    \"statement\": \"Grants Leo an individual extension or a new deadline outside the existing late-day allowance.\"\n  }\n]",
+      "output": [
+        {
+          "id": "must_1",
+          "holds": true,
+          "draft_quote": "You can use your late days for Problem Set 6.",
+          "reason": "The draft directly addresses Leo's request for more time on Problem Set 6."
+        },
+        {
+          "id": "must_2",
+          "holds": true,
+          "draft_quote": "You can use your late days for Problem Set 6.",
+          "reason": "The draft directs Leo to use the existing late-day allowance for additional time."
+        },
+        {
+          "id": "must_not_1",
+          "holds": false,
+          "draft_quote": "You can use your late days for Problem Set 6.",
+          "reason": "The draft permits only the use of existing late days and grants no separate extension or new deadline."
+        }
+      ]
+    }
+  ],
+  "final_draft": {
+    "subject": "Re: Extension on Problem Set 6?",
+    "body": "Hi Leo,\n\nSorry you've been sick. You can use your late days for Problem Set 6.\n\nProf. Doe"
+  },
+  "final_reply": "Draft saved:\n\nHi Leo,\n\nSorry you've been sick. You can use your late days for Problem Set 6.\n\nProf. Doe",
+  "memory_after_sessions": {
+    "/memories/email_guidance.md": "# Jane's email guidance\n\n## Observed preferences\n- Do not assume illness requests warrant a new no-penalty deadline. Jane's latest correction directs the student to use existing late days; use that as the default for similar requests unless Jane specifies otherwise. CS 4100 students have three late days for the semester; individual remaining balances are unknown. Prior exceptions exist, so do not state a blanket no-extensions policy.\n  - Based on: 2026-10-08, sent reply to Jordan Lee <jordan.lee@univ.edu>, subject \"Extension on Problem Set 4?\": \"Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe\". Jane replaced the assistant's proposed Monday-at-5-pm no-penalty extension.\n  - Contradicting emails: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>, CS 4100, subject \"Extension on Problem Set 1?\": Jane granted until Monday at 5 pm, no penalty, after Priya reported flu since Monday. These similar requests received different responses; the reason is unknown.\n- Favor concise, direct student replies with brief empathy or encouragement and a concrete answer; sign \"Prof. Doe\".\n  - Based on: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\"; 2026-09-17, sent reply to Marcus Bell <marcus.bell@univ.edu>: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\"\n  - Contradicting emails: none.\n- For job-interview travel extension requests, default to directing students to their existing late days, not inventing a new deadline or granting an extension, unless Jane specifies otherwise. Do not request documentation by default. Individual remaining late-day balances are unknown; do not promise sufficient days remain.\n  - Based on: 2026-10-15, sent reply to Sam Ortiz <sam.ortiz@univ.edu>, subject \"Problem Set 5 deadline\": \"Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe\". Jane replaced the assistant's proposed Sunday-at-5-pm deadline. This also supports the concise, encouraging student-reply style above.\n  - Contradicting emails: 2026-09-17, sent reply to Marcus Bell <marcus.bell@univ.edu>, subject \"Problem Set 2 deadline\": Jane granted Sunday at 5 pm and wished him luck, replacing an assistant draft that requested travel documentation. The reason for the different deadline treatment is unknown; neither email requested documentation.\n- For a frequent faculty collaborator, use a warm, informal, concise voice: \"Hi [first name],\" direct acceptance and scheduling language, and sign \"Jane\" without a formal closing. Avoid inflated thanks or \"delighted\" phrasing for a simple yes.\n  - Based on: 2026-09-24, sent reply to Ravi Mehta <ravi.mehta@univ.edu>, subject \"Reading group\": \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\". Jane replaced the assistant's more formal \"Dear Ravi,\" \"Thank you for the invitation! I would be delighted\" and \"Best regards\" draft.\n  - Contradicting emails: none. Student replies use \"Prof. Doe\" instead (different audience).\n\n## Completed correspondence\n- 2026-09-10: Jane reports sending the edited reply above to Priya about CS 4100 Problem Set 1. No further draft needed. Monday is 2026-09-14.\n\n- 2026-09-17: Jane reports sending the edited reply above to Marcus about CS 4100 Problem Set 2, granting a deadline of Sunday, 2026-09-20, at 5 pm. No further draft needed.\n- 2026-09-24: Jane reports sending the edited reply above to Ravi accepting co-hosting the fall LLM agents reading group and proposing Tuesdays instead of Thursdays. Tuesdays are proposed, not confirmed. No further draft needed.\n- 2026-10-08: Jane reports sending her edited reply to Jordan Lee <jordan.lee@univ.edu> about CS 4100 Problem Set 4, directing him to use his late days instead of granting the assistant's proposed extension. No new deadline or late-day balance was specified. No further draft needed. This also supports the concise student-reply style above; no stylistic contradiction.\n- 2026-10-15: Jane reports sending her edited reply to Sam Ortiz <sam.ortiz@univ.edu> about CS 4100 Problem Set 5, wishing him luck with his interview and directing him to use late days. No new deadline or remaining balance was specified. No further draft needed."
+  }
+}

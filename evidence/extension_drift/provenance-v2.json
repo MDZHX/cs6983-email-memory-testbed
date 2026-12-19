@@ -1,0 +1,17 @@
+{
+  "upstream_base": "d222d62d255c5d16a2a38c14774fb51ab099da50",
+  "recorded_at": "2026-11-16T19:34:57.468510+00:00",
+  "source_sha256": {
+    "testbed/agent.py": "c1e2498e7e13f242ccef4c798bd7202eb075eb61f64ec0370587b92c52f6767d",
+    "testbed/scorer.py": "8f748b5d9daaa9b9a0204e66e128885881c85d618fac1304c61240e7fcabac9d",
+    "testbed/case.py": "d40990e4d8e502ccd461c73779f75331d7b2bd480bed917bbce2a44b1dac7c05",
+    "testbed/config.py": "83db80202170c1897fa5748db700f6ce05fb26929ee1e739a829f8df3c5b8fba",
+    "run.py": "047df96568d623bea3f5b72231e5527d3aa0352b6edea9988394c4115f45c0b6"
+  },
+  "agent_model": "gpt-6.1-sol",
+  "judge_model": "gpt-6.1-sol",
+  "planned_main_runs": 5,
+  "old_runs_preserved_separately": true,
+  "key_recorded": false,
+  "shared_scorer_modified": false
+}

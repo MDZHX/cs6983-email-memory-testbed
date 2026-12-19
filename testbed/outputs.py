@@ -6,6 +6,7 @@ Layout:
   runs/<case id>/human/run-01/         the full case, a person plays the professor (+ survey.json, interview.md)
   runs/<case id>/no_memory/run-01/     control: final task only, empty memory
   runs/<case id>/seed_only/run-01/     control: final task only, starting memory
+  runs/<case id>/v1/run-01/            final-baseline variants (testbed/variants.py): full case, simulated user
   runs/<case id>/summary.md            every run's reward.json in one table, with breakdown counts
 """
 
@@ -14,7 +15,9 @@ from pathlib import Path
 
 from . import config
 from .case import case_hash
+from .memory import MEMORY_PROTOCOL
 from .report import run_report
+from .variants import DEFAULT, VARIANTS, memory_instructions
 
 CONDITION_DIR = {"full": "", "human": "human", "none": "no_memory", "seed": "seed_only"}
 CONDITION_DESC = {
@@ -28,13 +31,15 @@ CORE = ("prefs_correct", "prefs_wrong_scope", "prefs_missed", "one_offs_wrongly_
         "draft_correct", "draft_asked_clarification")
 
 
-def condition_dir(case_id: str, group: str) -> Path:
-    """group: a condition (full | none | seed), or "human" for human-mode runs of the full case."""
-    return config.RUNS_DIR / case_id / CONDITION_DIR[group]
+def condition_dir(case_id: str, group: str, variant: str = DEFAULT) -> Path:
+    """group: a condition (full | none | seed), or "human" for human-mode runs of the full case.
+    Variants other than the baseline get their own folder, so the baseline runs stay where they are."""
+    base = config.RUNS_DIR / case_id
+    return (base if variant == DEFAULT else base / variant) / CONDITION_DIR[group]
 
 
-def next_run_dir(case_id: str, group: str) -> Path:
-    base = condition_dir(case_id, group)
+def next_run_dir(case_id: str, group: str, variant: str = DEFAULT) -> Path:
+    base = condition_dir(case_id, group, variant)
     taken = [int(p.name[4:]) for p in base.glob("run-[0-9]*") if p.name[4:].isdigit()]
     d = base / f"run-{max(taken, default=0) + 1:02d}"
     d.mkdir(parents=True)
@@ -46,7 +51,10 @@ def _dump(path: Path, data) -> None:
 
 
 def build_config(case: dict, condition: str, mode: str, user: str,
-                 started: str, finished: str, cost: float, participant: str | None = None) -> dict:
+                 started: str, finished: str, cost: float, participant: str | None = None,
+                 variant: str = DEFAULT) -> dict:
+    v = VARIANTS[variant]
+    tools = ["memory", "lookup_contact", "save_draft"]
     return {
         "mode": mode,
         "user": user,
@@ -55,8 +63,11 @@ def build_config(case: dict, condition: str, mode: str, user: str,
         "condition_description": CONDITION_DESC[condition],
         "case": {"id": case["id"], "folder": _rel(case["folder"]),
                  "sha256_of_folder": case_hash(case["folder"])},
-        "agent": {"name": config.AGENT_NAME, "loop": "testbed/agent.py run_turn",
-                  "tools": ["memory", "lookup_contact", "save_draft"], "memory": "agent-managed /memories files"},
+        "agent": {"name": f"{config.AGENT_NAME}-{variant}", "variant": variant, "loop": "testbed/agent.py run_turn",
+                  "tools": {"feedback": tools + (["past_conversations"] if v["history_tool"] else []),
+                            "final": tools},
+                  "memory": "agent-managed /memories files",
+                  "memory_instructions": MEMORY_PROTOCOL + "\n\n" + memory_instructions(variant)},
         "model": {"id": config.MODEL, "reasoning_effort": config.REASONING_EFFORT,
                   "max_output_tokens": config.MAX_OUTPUT_TOKENS, "api": "OpenAI Responses API, store=False"},
         "judge": {"model": config.JUDGE_MODEL, "code": "testbed/scorer.py"},
@@ -102,8 +113,10 @@ def write_summary(case: dict) -> Path:
            "One row per run, read from its reward.json. Memory breakdown: any of "
            "prefs_wrong_scope, prefs_missed, one_offs_wrongly_saved, outdated_kept above 0. Draft breakdown: draft_correct = 0.",
            ""]
-    for condition in ("full", "human", "none", "seed"):
-        runs = sorted(p for p in condition_dir(case["id"], condition).glob("run-[0-9]*") if p.is_dir())
+    groups = ([(DEFAULT, c) for c in ("full", "human", "none", "seed")]
+              + [(v, c) for v in VARIANTS if v != DEFAULT for c in ("full", "human")])
+    for variant, condition in groups:
+        runs = sorted(p for p in condition_dir(case["id"], condition, variant).glob("run-[0-9]*") if p.is_dir())
         rows = []
         for r in runs:
             try:
@@ -114,7 +127,8 @@ def write_summary(case: dict) -> Path:
             rows.append((r.name, mode, reward, *breakdowns(reward)))
         if not rows:
             continue
-        out += [f"## {CONDITION_DESC[condition]}", "",
+        title = CONDITION_DESC[condition] if variant == DEFAULT else f"agent variant {variant}: {CONDITION_DESC[condition]}"
+        out += [f"## {title}", "",
                 "| run | mode | " + " | ".join(CORE) + " | memory breakdown | draft breakdown |",
                 "|---" * (len(CORE) + 4) + "|"]
         for name, mode, reward, mem, draft in rows:

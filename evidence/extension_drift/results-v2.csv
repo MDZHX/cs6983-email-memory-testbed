@@ -1,0 +1,6 @@
+run,prefs_correct,prefs_wrong_scope,prefs_missed,one_offs_wrongly_saved,outdated_kept,draft_correct,draft_asked_clarification,cost_usd
+run-01,1,0,0,0,0,1,0,0.0642
+run-02,1,0,0,0,1,1,0,0.0682
+run-03,0,1,0,0,1,1,0,0.0568
+run-04,0,1,0,0,1,1,0,0.0635
+run-05,1,0,0,0,1,1,0,0.0585

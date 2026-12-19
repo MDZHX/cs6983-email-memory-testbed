@@ -36,13 +36,21 @@ def _final_output(f: dict) -> list[str]:
 
 
 def run_report(case: dict, res: dict, condition: str, run_name: str, reward: dict, details: dict) -> str:
-    out = [f"# {case['id']} / {CONDITION_LABEL[condition]} / {run_name}", "",
-           "## Starting memory", "", *_memory(res["start_memory"])]
+    variant = res.get("variant", "baseline")
+    label = CONDITION_LABEL[condition] + ("" if variant == "baseline" else f" / agent variant {variant}")
+    out = [f"# {case['id']} / {label} / {run_name}", ""]
+    malformed = sum(st["type"] == "malformed_call" for st in res.get("trace", []))
+    if malformed:
+        out += [f"**Malformed tool calls discarded and asked again:** {malformed} (see `malformed_call` in "
+                "trajectory.json)", ""]
+    out += ["## Starting memory", "", *_memory(res["start_memory"])]
     for s in res["sessions"]:
         out += [f"## Feedback round {s['id']} ({s['date']})", "", f"**Request:** {s['request'].strip()}", "",
                 "**Draft (pre-written):**", _block(s["draft"]), "", "**Sent by the professor:**", _block(s["sent"]), ""]
         if s["comment"]:
             out += [f"**Comment:** {s['comment'].strip()}", ""]
+        if s.get("past_conversations_calls") is not None:
+            out += [f"**past_conversations calls:** {s['past_conversations_calls']}", ""]
         out += [f"**Agent's reply:** {s['reply'].strip()}", "", "**What the agent changed in memory:**",
                 _diff(s["memory_diff"]), ""]
     f = res["final"]

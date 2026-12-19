@@ -13,6 +13,10 @@ Final task:
   Professor: <request + contact cards>                       from the case
   Agent:     reads memory, drafts                            LIVE
 
+Variants (testbed/variants.py) change only the memory scope line and, for v2, add a read-only
+past_conversations tool in the live turn of feedback rounds: the earlier rounds as the agent saw them
+(her request, the draft, her reply), without the agent's own memory-update turns.
+
 Controls skip the feedback rounds: "none" also starts from empty memory
 (the model's default behavior), "seed" starts from the starting memory (the effect of
 the rounds themselves).
@@ -26,6 +30,7 @@ from .memory import MemoryStore
 from .trace import Trace
 from .tools import DRAFT_SAVED, Desk
 from .users import ScriptedUser
+from .variants import DEFAULT, VARIANTS
 
 SENT_TEMPLATE = "I edited it before sending. Here's what went out:\n\n---\n{sent}\n---"
 UNCHANGED = "I sent it as is."
@@ -63,10 +68,12 @@ def _tool_calls(convo: list, start: int) -> list[dict]:
     return [it for it in convo[start:] if it.get("type") == "function_call"]
 
 
-def feedback_session(llm, case: dict, s: dict, memory: MemoryStore, trace: Trace, user, number: int) -> dict:
+def feedback_session(llm, case: dict, s: dict, memory: MemoryStore, trace: Trace, user, number: int,
+                     variant: str = DEFAULT, history: list | None = None) -> dict:
     persona = case["persona"]
     trace.start_session(s["id"], "feedback", s["date"])
-    desk = Desk(persona["contacts"])
+    offered = VARIANTS[variant]["history_tool"]
+    desk = Desk(persona["contacts"], history=list(history or []) if offered else None)
     view = memory.call({"command": "view", "path": "/memories"})  # the pre-filled agent turn looks first
     subject = s.get("subject") or (f"Re: {s['incoming']['subject']}" if s.get("incoming") else "(no subject)")
     convo = [
@@ -99,21 +106,27 @@ def feedback_session(llm, case: dict, s: dict, memory: MemoryStore, trace: Trace
     def execute(name, args):
         return memory.call(args) if name == "memory" else desk.call(name, args)
 
-    instructions = agent.system_prompt(persona, s["date"])
-    reply = agent.run_turn(llm, instructions, convo, execute, trace)
+    instructions = agent.system_prompt(persona, s["date"], variant)
+    tools = agent.tools_for(variant, "feedback", persona["first_name"])
+    reply = agent.run_turn(llm, instructions, convo, execute, trace, tools)
     trace.add("memory_snapshot", files=memory.snapshot())
     user.show_reply(s, reply)
     ops = memory.log[log_from:]
+    if history is not None:  # what a later round's past_conversations returns for this one
+        history.append({"date": s["date"], "request": convo[0]["content"],
+                        "your_draft": {"subject": subject, "body": s["draft"].strip()}, "reply": msg})
+    calls = _tool_calls(convo, live_from)
     return {
         "id": s["id"], "date": s["date"], "request": s["request"], "draft": s["draft"], "sent": sent,
         "comment": comment, "reply": reply, "memory_ops": ops,
         "memory_after": memory.snapshot(), "memory_diff": (diff := mem_diff(before, memory.dump())),
         "wrote_memory": diff != "(no change)",
+        "past_conversations_calls": sum(c["name"] == "past_conversations" for c in calls) if offered else None,
         "transcript": convo, "live_from": live_from,
     }
 
 
-def final_task(llm, case: dict, memory: MemoryStore, trace: Trace, user) -> dict:
+def final_task(llm, case: dict, memory: MemoryStore, trace: Trace, user, variant: str = DEFAULT) -> dict:
     persona, f = case["persona"], case["final_task"]
     desk = Desk(persona["contacts"])
     convo = [{"role": "user", "content": task_message(persona, f)}]
@@ -124,8 +137,9 @@ def final_task(llm, case: dict, memory: MemoryStore, trace: Trace, user) -> dict
     def execute(name, args):
         return memory.call(args) if name == "memory" else desk.call(name, args)
 
-    instructions = agent.system_prompt(persona, f["date"])
-    reply = agent.run_turn(llm, instructions, convo, execute, trace)
+    instructions = agent.system_prompt(persona, f["date"], variant)
+    tools = agent.tools_for(variant, "final", persona["first_name"])
+    reply = agent.run_turn(llm, instructions, convo, execute, trace, tools)
     calls = _tool_calls(convo, 0)
     first_mem = next((i for i, c in enumerate(calls) if c["name"] == "memory"), None)
     first_draft = next((i for i, c in enumerate(calls) if c["name"] == "save_draft"), None)
@@ -140,18 +154,22 @@ def final_task(llm, case: dict, memory: MemoryStore, trace: Trace, user) -> dict
     }
 
 
-def run_case(llm, case: dict, baseline: str | None = None, user=None) -> dict:
+def run_case(llm, case: dict, baseline: str | None = None, user=None, variant: str = DEFAULT) -> dict:
     """baseline: None (full case), "none" (empty memory, no rounds), "seed" (starting memory, no rounds).
-    user: who plays the professor (testbed/users.py); scripted by default."""
+    user: who plays the professor (testbed/users.py); scripted by default.
+    variant: the agent variant (testbed/variants.py); the baseline agent by default."""
+    if variant not in VARIANTS:
+        raise ValueError(f"unknown variant {variant!r}")
     user = user or ScriptedUser()
     trace = Trace()
     memory = MemoryStore({} if baseline == "none" else case["seed_memory"])
     start = memory.snapshot()
     trace.add("memory_snapshot", files=start)  # starting state, so a reset can be checked
-    sessions = [] if baseline else [feedback_session(llm, case, s, memory, trace, user, i + 1)
+    history: list[dict] = []
+    sessions = [] if baseline else [feedback_session(llm, case, s, memory, trace, user, i + 1, variant, history)
                                     for i, s in enumerate(case["feedback_sessions"])]
     memory_after_sessions = memory.snapshot()  # what the answer key is scored against
-    final = final_task(llm, case, memory, trace, user)
-    return {"baseline": baseline, "start_memory": start, "sessions": sessions,
+    final = final_task(llm, case, memory, trace, user, variant)
+    return {"baseline": baseline, "variant": variant, "start_memory": start, "sessions": sessions,
             "memory_after_sessions": memory_after_sessions, "final": final,
             "end_memory": memory.snapshot(), "trace": trace.steps}

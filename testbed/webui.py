@@ -142,11 +142,11 @@ def _handler(bridge: Bridge):
 
 
 def _survey(bridge: Bridge, part: int, items: list) -> dict:
-    answer = bridge.ask("survey", part=part, scale=survey.SCALE, scale_labels=survey.SCALE_LABELS,
-                        questions=[{"name": n, "text": t} for n, t in items])
+    answer = bridge.ask("survey", part=part, scale=survey.SCALE,
+                        questions=[{"name": n, "text": t, "labels": list(labels)} for n, t, labels in items])
     lo, hi = survey.SCALE
     out = {}
-    for name, _ in items:
+    for name, _, _ in items:
         v = answer.get("answers", {}).get(name)
         if not isinstance(v, int) or not lo <= v <= hi:
             raise ValueError(f"survey answer {name}={v!r} is not in {lo}-{hi}")
@@ -154,33 +154,41 @@ def _survey(bridge: Bridge, part: int, items: list) -> dict:
     return {"answers": out, "answered_at": answer["answered_at"]}
 
 
-def run_human(llm, case: dict, participant: str, port: int, run_case, save):
-    """Serve the page, play the case with the person, run the survey, then save the run with
-    save(run result, survey) and return what it returns. The page says "Saving..." while save runs and
-    shows the end screen only after it returns, so stopping the program after that loses nothing.
-    Listens on all of the container's interfaces; compose.yaml publishes the port to this machine only."""
+def serve(port: int):
+    """Start the page's server in the background; returns (bridge, server). Listens on all of the
+    container's interfaces; compose.yaml publishes the port to this machine only."""
     bridge = Bridge()
     server = ThreadingHTTPServer(("0.0.0.0", port), _handler(bridge))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    url = f"http://localhost:{server.server_address[1]}/"
-    print(f"human mode: open {url} in a browser for participant {participant} (Ctrl-C to abort)")
+    return bridge, server
+
+
+def run_session(llm, case: dict, participant: str, bridge: Bridge, run_case, save, variant: str = "baseline",
+                done_message: str | None = None):
+    """Play one case with the person on an already-served page, run the survey, then save the run with
+    save(run result, survey) and return what it returns. The page says "Saving..." while save runs and
+    shows the end screen (done_message, if given) only after it returns, so stopping the program after
+    that loses nothing. On an error the page shows "Something went wrong" and the error is raised."""
     try:
         bridge.card_html = markdown_to_html((case["folder"] / "participant.md").read_text())
         bridge.ask("intro", persona=case["persona"]["name"])
         started = now()
-        res = run_case(llm, case, user=HumanUser(bridge, case, participant))
-        part1 = _survey(bridge, 1, survey.BEFORE_REVEAL)
+        res = run_case(llm, case, user=HumanUser(bridge, case, participant), variant=variant)
+        first = case["persona"]["first_name"]
+        before, after = survey.items(first, survey.BEFORE_REVEAL), survey.items(first, survey.AFTER_REVEAL)
+        part1 = _survey(bridge, 1, before)
         bridge.ask("reveal", memory=res["memory_after_sessions"])
-        part2 = _survey(bridge, 2, survey.AFTER_REVEAL)
+        part2 = _survey(bridge, 2, after)
         bridge.show("working", message="Saving your answers. Please keep this page open...")
         result = {"participant": participant, "case": case["id"], "started_at": started,
                   "answers": {**part1["answers"], **part2["answers"]},
                   "before_reveal_answered_at": part1["answered_at"],
                   "after_reveal_answered_at": part2["answered_at"],
-                  "scale": f"{survey.SCALE[0]} = {survey.SCALE_LABELS[0]}, {survey.SCALE[1]} = {survey.SCALE_LABELS[1]}",
-                  "questions": {n: t for n, t in survey.BEFORE_REVEAL + survey.AFTER_REVEAL}}
+                  "scale": f"{survey.SCALE[0]} to {survey.SCALE[1]}",
+                  "questions": {n: {"text": t, "scale": f"{survey.SCALE[0]} = {labels[0]}, {survey.SCALE[1]} = {labels[1]}"}
+                                for n, t, labels in before + after}}
         saved = save(res, result)
-        done = bridge.show("done")
+        done = bridge.show("done", **({"message": done_message} if done_message else {}))
         deadline = time.time() + 5
         while bridge.served_seq < done and time.time() < deadline:  # let the page show "done"
             time.sleep(0.1)
@@ -189,6 +197,14 @@ def run_human(llm, case: dict, participant: str, port: int, run_case, save):
         bridge.show("error")
         time.sleep(1)
         raise
+
+
+def run_human(llm, case: dict, participant: str, port: int, run_case, save, variant: str = "baseline"):
+    """One session on its own page: serve, play the case, survey, save; see run_session."""
+    bridge, server = serve(port)
+    print(f"human mode: open http://localhost:{port}/ in a browser for participant {participant} (Ctrl-C to abort)")
+    try:
+        return run_session(llm, case, participant, bridge, run_case, save, variant)
     finally:
         server.shutdown()
 
@@ -364,9 +380,9 @@ const views = {
         }}), String(v)));
       }
       return el("div", {class: "q"}, el("div", {}, q.text), el("div", {class: "scale"}, opts),
-                el("div", {class: "ends"}, el("span", {}, s.scale_labels[0]), el("span", {}, s.scale_labels[1])));
+                el("div", {class: "ends"}, el("span", {}, q.labels[0]), el("span", {}, q.labels[1])));
     });
-    return [el("h1", {}, s.part === 1 ? "A few questions" : "One more question"), card(null, qs),
+    return [el("h1", {}, s.part === 1 ? "A few questions" : "A few more questions"), card(null, qs),
             el("div", {class: "actions"}, el("span", {class: "hint"}, "Answer every question to continue."), go)];
   },
   reveal: s => {
@@ -377,7 +393,8 @@ const views = {
                    : card(null, "The memory is empty."),
       next()];
   },
-  done: s => el("div", {class: "center"}, el("h1", {}, "Thank you"), "You're finished, and your answers are saved. Please let the facilitator know."),
+  done: s => el("div", {class: "center"}, el("h1", {}, "Thank you"),
+                s.message || "You're finished, and your answers are saved. Please let the facilitator know."),
   error: s => el("div", {class: "center"}, el("h1", {}, "Something went wrong"), "Please let the facilitator know."),
 };
 

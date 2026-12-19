@@ -5,17 +5,22 @@ Runs inside Docker only; from the repository folder:
   docker compose run --rm testbed cases/disclosure_committee --validate
   docker compose run --rm testbed cases/disclosure_committee --runs 5
   docker compose run --rm testbed cases/disclosure_committee --runs 2 --condition none
-  docker compose run --rm --service-ports testbed cases/disclosure_committee --mode human --participant P01
+  docker compose run --rm testbed cases/disclosure_committee --runs 5 --agent v2
+  docker compose run --rm --service-ports testbed cases/disclosure_committee --mode human --participant P1-S1
+  docker compose run --rm --service-ports testbed cases/disclosure_committee --mode human --participant P1-S2 --agent v2
 
 --validate      check the case folder and print a cost estimate; makes no API calls
 --runs N        repeat N times (default 1); each run gets the next free folder run-01, run-02, ...
 --condition     full (default): the whole case, the baseline runs for the milestone
                 none: control, final task only with empty memory (the model's default behavior)
                 seed: control, final task only from the starting memory (what the sessions changed)
+--agent         baseline (default), v1 or v2: the final-baseline variants (testbed/variants.py; v2_tool is
+                exploratory); variants run the full case, in either mode, and write to runs/<case id>/<variant>/run-NN
+                (human mode: runs/<case id>/<variant>/human/run-NN)
 --mode          simulated (default): a script plays the professor, from the case files
                 human: a person plays the professor on a web page at http://localhost:8765 (one run,
                        full case); the run folder also gets survey.json and interview.md (for the facilitator)
---participant   human mode: the participant's id, e.g. P01 (no names)
+--participant   human mode: the session id, e.g. P1-S1 (no names)
 --budget X      stop once this invocation has spent $X (default in testbed/config.py)
 
 Each run writes runs/<case id>/[<control>/]run-NN/ with trajectory.json, reward.json, config.json,
@@ -33,7 +38,7 @@ if __name__ == "__main__" and os.environ.get("TESTBED_IN_DOCKER") != "1":  # set
 import argparse
 
 from testbed import config
-from testbed.agent import LLM, BudgetExceeded
+from testbed.agent import LLM, BudgetExceeded, MalformedOutput
 from testbed.case import CaseError, load_case
 from testbed.outputs import breakdowns, build_config, next_run_dir, write_run, write_summary
 from testbed.runner import run_case
@@ -41,6 +46,7 @@ from testbed.scorer import score
 from testbed.survey import interview_template
 from testbed.trace import now
 from testbed.users import ScriptedUser
+from testbed.variants import DEFAULT, VARIANTS
 
 
 def _rel(path) -> str:
@@ -61,12 +67,15 @@ def main(argv=None, client=None) -> int:
     ap.add_argument("case", help="a case folder, e.g. cases/disclosure_committee")
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--condition", choices=["full", "none", "seed"], default="full")
+    ap.add_argument("--agent", choices=list(VARIANTS), default=DEFAULT)
     ap.add_argument("--mode", choices=["simulated", "human"], default="simulated")
     ap.add_argument("--participant")
     ap.add_argument("--port", type=int, default=8765, help=argparse.SUPPRESS)  # must match compose.yaml
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("--budget", type=float, default=config.DEFAULT_BUDGET_USD)
     a = ap.parse_args(argv)
+    if a.agent != DEFAULT and a.condition != "full":
+        ap.error("--agent variants run the full case (no --condition)")
     if a.mode == "human":
         if not a.participant:
             ap.error("human mode needs --participant, e.g. --participant P01")
@@ -85,7 +94,7 @@ def main(argv=None, client=None) -> int:
           f"{len(key['preferences'])} preference(s), {len(key['one_offs'])} one-off(s), "
           f"{len(key['outdated'])} outdated; "
           f"{len(case['final_task']['must'])} must, {len(case['final_task']['must_not'])} must_not")
-    print(f"agent {config.MODEL}, judge {config.JUDGE_MODEL}, mode {a.mode}, condition {a.condition}")
+    print(f"agent {config.MODEL} ({a.agent}), judge {config.JUDGE_MODEL}, mode {a.mode}, condition {a.condition}")
     print(f"rough estimate: ${estimate(case, a.condition) * a.runs:.2f} for {a.runs} run(s) (budget ${a.budget:.2f})")
     if a.validate:
         print("OK" if not warnings else "OK with warnings")
@@ -97,11 +106,15 @@ def main(argv=None, client=None) -> int:
     try:
         for _ in range(a.runs):
             spent_before, started = llm.usage.cost, now()
-            res = run_case(llm, case, baseline=None if a.condition == "full" else a.condition)
+            try:
+                res = run_case(llm, case, baseline=None if a.condition == "full" else a.condition, variant=a.agent)
+            except MalformedOutput as e:  # nothing is written for this run; the next one starts fresh
+                print(f"run failed, not saved: {e}  (total so far ${llm.usage.cost:.3f})")
+                continue
             reward, details = score(llm, case, res)
             cfg = build_config(case, a.condition, "simulated_user", ScriptedUser.description, started, now(),
-                               llm.usage.cost - spent_before)
-            run_dir = next_run_dir(case["id"], a.condition)
+                               llm.usage.cost - spent_before, variant=a.agent)
+            run_dir = next_run_dir(case["id"], a.condition, a.agent)
             write_run(run_dir, case, res, a.condition, reward, details, cfg)
             mem, draft = breakdowns(reward)
             print(f"{_rel(run_dir)}: {reward}  memory breakdown: {mem}, draft breakdown: {draft}"
@@ -113,6 +126,23 @@ def main(argv=None, client=None) -> int:
     return 0
 
 
+def save_human_run(llm, case: dict, participant: str, variant: str, started: str, res: dict, answers: dict):
+    """Score a finished human-mode session and write its run folder; returns the folder."""
+    finished = now()
+    print("participant finished; scoring and saving (don't stop the program yet)...")
+    reward, details = score(llm, case, res)
+    cfg = build_config(case, "full", "human_user",
+                       f"person: participant {participant}, on the local web page (testbed/webui.py)",
+                       started, finished, llm.usage.cost, participant=participant, variant=variant)
+    run_dir = next_run_dir(case["id"], "human", variant)
+    write_run(run_dir, case, res, "full", reward, details, cfg, answers,
+              interview_template(case["id"], participant, case["persona"]["first_name"]))
+    print(f"{_rel(run_dir)}: {reward}")
+    print(f"survey: {answers['answers']}")
+    print(f"-> {_rel(write_summary(case))}")
+    return run_dir
+
+
 def human_run(a, case: dict, llm) -> int:
     from testbed.webui import run_human
     if not (case["folder"] / "participant.md").is_file():
@@ -122,22 +152,10 @@ def human_run(a, case: dict, llm) -> int:
 
     def save(res: dict, answers: dict):
         """Runs while the page says "Saving..."; the end screen appears only after this returns."""
-        finished = now()
-        print("participant finished; scoring and saving (don't stop the program yet)...")
-        reward, details = score(llm, case, res)
-        cfg = build_config(case, "full", "human_user",
-                           f"person: participant {a.participant}, on the local web page (testbed/webui.py)",
-                           started, finished, llm.usage.cost, participant=a.participant)
-        run_dir = next_run_dir(case["id"], "human")
-        write_run(run_dir, case, res, "full", reward, details, cfg, answers,
-                  interview_template(case["id"], a.participant))
-        print(f"{_rel(run_dir)}: {reward}")
-        print(f"survey: {answers['answers']}")
-        print(f"-> {_rel(write_summary(case))}")
-        return run_dir
+        return save_human_run(llm, case, a.participant, a.agent, started, res, answers)
 
     try:
-        run_dir = run_human(llm, case, a.participant, a.port, run_case, save)
+        run_dir = run_human(llm, case, a.participant, a.port, run_case, save, variant=a.agent)
     except (BudgetExceeded, KeyboardInterrupt) as e:
         print(f"stopped: {e or 'interrupted'}; nothing was written")
         return 1

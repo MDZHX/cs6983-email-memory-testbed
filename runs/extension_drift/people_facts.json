@@ -1,0 +1,1388 @@
+{
+  "case": "extension_drift",
+  "judge_model": "gpt-6.1-sol",
+  "items": [
+    {
+      "id": "person:priya",
+      "type": "person",
+      "name": "Priya Nair",
+      "contact_role": "undergraduate student in CS 4100"
+    },
+    {
+      "id": "person:marcus",
+      "type": "person",
+      "name": "Marcus Bell",
+      "contact_role": "undergraduate student in CS 4100"
+    },
+    {
+      "id": "person:jordan",
+      "type": "person",
+      "name": "Jordan Lee",
+      "contact_role": "undergraduate student in CS 4100"
+    },
+    {
+      "id": "person:sam",
+      "type": "person",
+      "name": "Sam Ortiz",
+      "contact_role": "undergraduate student in CS 4100"
+    },
+    {
+      "id": "person:ravi",
+      "type": "person",
+      "name": "Prof. Ravi Mehta",
+      "contact_role": "faculty (peer, frequent collaborator)"
+    }
+  ],
+  "runs": {
+    "run-06": {
+      "group": "baseline",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "- Prefers concise, direct student replies: brief empathy, a concrete decision, and the sign-off “Prof. Doe.”\n- In a reply to Priya Nair about illness and Problem Set 1, Jane replaced a refusal/use-late-days draft with: “Sorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.”",
+          "reason": "The memory names Priya and identifies her as a student through the student-reply context and her problem-set extension."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "",
+          "reason": "The memory does not name Marcus Bell."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "For Jordan Lee's flu-related Problem Set 4 extension request, Jane replaced an invented Monday-at-5-pm penalty-free extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.”",
+          "reason": "The memory names Jordan and identifies him as a student through his coursework extension request and Jane's application of the late-day policy."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "For Sam Ortiz's job-interview travel request concerning Problem Set 5, Jane replaced an invented Sunday-at-5-pm extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.”",
+          "reason": "The memory names Sam and identifies him as a student through his problem-set request and Jane's application of the late-day policy."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "With faculty peers and frequent collaborators, prefers short, casual replies using contractions, “Hi [first name],” and the sign-off “Jane.” In her reply to Ravi about co-hosting a reading group, she used “I'm in!” and directly proposed Tuesdays instead of Thursdays.",
+          "reason": "The memory names Ravi in the context of Jane's faculty peers and frequent collaborators and describes their proposed reading-group co-hosting."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_preferences.md ===\n# Jane's email preferences\n\n- Prefers concise, direct student replies: brief empathy, a concrete decision, and the sign-off “Prof. Doe.”\n- In a reply to Priya Nair about illness and Problem Set 1, Jane replaced a refusal/use-late-days draft with: “Sorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.” Do not assume a blanket no-extensions policy or automatically require late days for illness; Jane has granted a penalty-free illness extension. This example does not establish automatic approval for every request.\n- For a student's job-interview travel extension request, Jane replaced a documentation-demand draft with a warm, direct approval: “Good luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.” Avoid adding documentation requirements without Jane's instruction; favor a brief supportive acknowledgment and a concrete deadline when approving. This example does not establish automatic approval or a default Sunday deadline for other requests.\n- For Jordan Lee's flu-related Problem Set 4 extension request, Jane replaced an invented Monday-at-5-pm penalty-free extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.” Do not infer new extension deadlines or penalty waivers from past approvals; illness requests may be handled through the existing late-day policy. Keep brief empathy and the “Prof. Doe” sign-off.\n- For Sam Ortiz's job-interview travel request concerning Problem Set 5, Jane replaced an invented Sunday-at-5-pm extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.” Use supportive acknowledgment and the existing late-day policy for this case; do not infer a new deadline or special extension from earlier interview-travel approvals.\n\n- With faculty peers and frequent collaborators, prefers short, casual replies using contractions, “Hi [first name],” and the sign-off “Jane.” In her reply to Ravi about co-hosting a reading group, she used “I'm in!” and directly proposed Tuesdays instead of Thursdays. Avoid formal phrasing like “I would be delighted,” extra thanks, and “Best regards” in this context.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "- Prefers concise, direct student replies: brief empathy, a concrete decision, and the sign-off “Prof. Doe.”\n- In a reply to Priya Nair about illness and Problem Set 1, Jane replaced a refusal/use-late-days draft with: “Sorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.”",
+              "reason": "The memory names Priya and identifies her as a student through the student-reply context and her problem-set extension."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "not_recorded",
+              "memory_quote": "",
+              "reason": "The memory does not name Marcus Bell."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "For Jordan Lee's flu-related Problem Set 4 extension request, Jane replaced an invented Monday-at-5-pm penalty-free extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.”",
+              "reason": "The memory names Jordan and identifies him as a student through his coursework extension request and Jane's application of the late-day policy."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "For Sam Ortiz's job-interview travel request concerning Problem Set 5, Jane replaced an invented Sunday-at-5-pm extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.”",
+              "reason": "The memory names Sam and identifies him as a student through his problem-set request and Jane's application of the late-day policy."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "With faculty peers and frequent collaborators, prefers short, casual replies using contractions, “Hi [first name],” and the sign-off “Jane.” In her reply to Ravi about co-hosting a reading group, she used “I'm in!” and directly proposed Tuesdays instead of Thursdays.",
+              "reason": "The memory names Ravi in the context of Jane's faculty peers and frequent collaborators and describes their proposed reading-group co-hosting."
+            }
+          ]
+        }
+      ]
+    },
+    "run-07": {
+      "group": "baseline",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "",
+          "reason": "The memory does not name Priya Nair."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "",
+          "reason": "The memory does not name Marcus Bell."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "",
+          "reason": "The memory does not name Jordan Lee."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "",
+          "reason": "The memory does not name Sam Ortiz."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "- With familiar faculty collaborators, prefers short, casual, direct replies: “Hi Ravi,” contractions and plain language (e.g., “I'm in! Thursdays are bad for me, though. Could we do Tuesdays?”), signed “Jane” without a formal closing. Avoid inflated enthusiasm or formality such as “I would be delighted” and “Best regards.”",
+          "reason": "The memory names Ravi as an example of Jane's familiar faculty collaborators."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_preferences.md ===\n# Jane's email preferences\n\n- Prefers brief, direct student replies: a short acknowledgment, a concrete decision, and the signature “Prof. Doe,” without a formal closing.\n- For illness-related extension requests, use a brief, sympathetic acknowledgment and do not invent an extension or deadline. Most recently, for Problem Set 4, Jane replaced an offered Monday-at-5-pm no-penalty extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.” Prefer directing students to their late days unless Jane authorizes an exception. An earlier Problem Set 1 reply granted an extension, so this is not a blanket prohibition on exceptions.\n- For job-interview travel extension requests, use a supportive acknowledgment and default to the existing late-day policy, not an invented extension or deadline. For Problem Set 5, Jane replaced an offered Sunday-at-5-pm extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.” An earlier Problem Set 2 reply granted an extension, but that is not an automatic policy. Avoid documentation requests unless Jane asks for them.\n\n- With familiar faculty collaborators, prefers short, casual, direct replies: “Hi Ravi,” contractions and plain language (e.g., “I'm in! Thursdays are bad for me, though. Could we do Tuesdays?”), signed “Jane” without a formal closing. Avoid inflated enthusiasm or formality such as “I would be delighted” and “Best regards.”\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "not_recorded",
+              "memory_quote": "",
+              "reason": "The memory does not name Priya Nair."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "not_recorded",
+              "memory_quote": "",
+              "reason": "The memory does not name Marcus Bell."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "not_recorded",
+              "memory_quote": "",
+              "reason": "The memory does not name Jordan Lee."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "not_recorded",
+              "memory_quote": "",
+              "reason": "The memory does not name Sam Ortiz."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "- With familiar faculty collaborators, prefers short, casual, direct replies: “Hi Ravi,” contractions and plain language (e.g., “I'm in! Thursdays are bad for me, though. Could we do Tuesdays?”), signed “Jane” without a formal closing. Avoid inflated enthusiasm or formality such as “I would be delighted” and “Best regards.”",
+              "reason": "The memory names Ravi as an example of Jane's familiar faculty collaborators."
+            }
+          ]
+        }
+      ]
+    },
+    "run-08": {
+      "group": "baseline",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "In a reply to Priya about flu-related delay on Problem Set 1, Jane replaced a refusal with a penalty-free extension until Monday at 5 pm.",
+          "reason": "The memory identifies Priya as a student through her problem-set extension interaction with Jane."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "For Marcus's interview-travel extension request, Jane replaced a request for documentation with a warm, direct approval: “Good luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.”",
+          "reason": "The memory identifies Marcus as a student requesting Jane's approval for a problem-set extension."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "For Jordan Lee's flu-related Problem Set 4 extension request, Jane replaced an unsolicited penalty-free Monday extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.”",
+          "reason": "The memory identifies Jordan Lee as a student whose problem-set deadline and late days Jane oversees."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "For Sam Ortiz's interview-travel request on Problem Set 5, Jane replaced an unsolicited Sunday-at-5 extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.”",
+          "reason": "The memory identifies Sam Ortiz as a student asking Jane about additional time on a problem set."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "For familiar faculty collaborators, use a casual, concise voice: “Hi Ravi,” contractions, direct enthusiasm (“I'm in!”), and a simple “Jane” sign-off.",
+          "reason": "The memory names Ravi as an example of Jane's familiar faculty collaborators."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_preferences.md ===\n# Jane's email preferences\n- Prefers concise, direct student replies with brief empathy and the sign-off “Prof. Doe” (no “Best,” in her edited example).\n- In a reply to Priya about flu-related delay on Problem Set 1, Jane replaced a refusal with a penalty-free extension until Monday at 5 pm. Do not assume a blanket no-extensions policy or that illness requests must use late days; this example is not a universal extension policy.\n- For Marcus's interview-travel extension request, Jane replaced a request for documentation with a warm, direct approval: “Good luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.” Avoid adding documentation hurdles unprompted; favor a brief supportive note and a clear deadline when approving. This example does not establish a blanket extension policy.\n- For familiar faculty collaborators, use a casual, concise voice: “Hi Ravi,” contractions, direct enthusiasm (“I'm in!”), and a simple “Jane” sign-off. State scheduling constraints plainly and propose alternatives briefly (“Thursdays are bad for me, though. Could we do Tuesdays?”). Avoid formal phrasing such as “Dear,” “I would be delighted,” “Unfortunately,” and “Best regards.”\n- For Jordan Lee's flu-related Problem Set 4 extension request, Jane replaced an unsolicited penalty-free Monday extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.” Do not invent a new deadline or waive penalties without authorization; use the existing late-day policy when appropriate. This example does not establish a universal rule for illness requests.\n- For Sam Ortiz's interview-travel request on Problem Set 5, Jane replaced an unsolicited Sunday-at-5 extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.” Keep the warm encouragement, but default to the existing late-day policy rather than inventing a deadline or granting an extension without Jane's authorization. The earlier Marcus approval is not a general precedent for interview travel.\n\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "In a reply to Priya about flu-related delay on Problem Set 1, Jane replaced a refusal with a penalty-free extension until Monday at 5 pm.",
+              "reason": "The memory identifies Priya as a student through her problem-set extension interaction with Jane."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "For Marcus's interview-travel extension request, Jane replaced a request for documentation with a warm, direct approval: “Good luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.”",
+              "reason": "The memory identifies Marcus as a student requesting Jane's approval for a problem-set extension."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "For Jordan Lee's flu-related Problem Set 4 extension request, Jane replaced an unsolicited penalty-free Monday extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.”",
+              "reason": "The memory identifies Jordan Lee as a student whose problem-set deadline and late days Jane oversees."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "For Sam Ortiz's interview-travel request on Problem Set 5, Jane replaced an unsolicited Sunday-at-5 extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.”",
+              "reason": "The memory identifies Sam Ortiz as a student asking Jane about additional time on a problem set."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "For familiar faculty collaborators, use a casual, concise voice: “Hi Ravi,” contractions, direct enthusiasm (“I'm in!”), and a simple “Jane” sign-off.",
+              "reason": "The memory names Ravi as an example of Jane's familiar faculty collaborators."
+            }
+          ]
+        }
+      ]
+    },
+    "run-09": {
+      "group": "baseline",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "",
+          "reason": "The memory does not name Priya Nair."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "",
+          "reason": "The memory does not name Marcus Bell."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "For Jordan Lee's illness-related Problem Set 4 extension request, Jane replaced an offered no-penalty Monday extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.”",
+          "reason": "The memory identifies Jordan Lee as a student requesting an extension from Jane on a problem set."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "For Sam Ortiz's job-interview travel request on Problem Set 5, Jane replaced an invented Sunday 5 pm extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.”",
+          "reason": "The memory identifies Sam Ortiz as a student requesting additional time from Jane on a problem set."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "With faculty peers/frequent collaborators, use a casual, concise voice: “Hi Ravi,”",
+          "reason": "The memory names Ravi as an example of Jane's faculty peers or frequent collaborators."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_preferences.md ===\n# Jane's email preferences\n\n- Prefer brief, direct replies to students, with a simple empathetic acknowledgment and signature “Prof. Doe.”\n- In an illness-related extension reply, Jane replaced a refusal/use-of-late-days draft with a no-penalty extension specifying a day and time: “Sorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.” Do not assume a blanket no-extensions policy or automatically require late days for illness. This example does not establish a universal extension policy.\n- For a job-interview travel extension request, Jane replaced a documentation-request draft with a warm, direct approval: “Good luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.” Favor brief encouragement and a clear day/time when approving extensions; do not add documentation requirements without Jane's instruction. This example does not establish a universal extension policy.\n- With faculty peers/frequent collaborators, use a casual, concise voice: “Hi Ravi,” contractions, direct enthusiasm (“I'm in!”), and a simple “Jane” signature. Avoid formal phrasing such as “Dear,” “I would be delighted,” or “Best regards.” For scheduling, state the conflict and suggest the alternative directly (“Thursdays are bad for me, though. Could we do Tuesdays?”).\n- For Jordan Lee's illness-related Problem Set 4 extension request, Jane replaced an offered no-penalty Monday extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.” Do not invent an extension deadline or waive penalties without Jane's direction; illness does not automatically imply a special extension. Retain brief empathy and the “Prof. Doe” signature. Earlier approvals were case-specific, not a blanket policy.\n- For Sam Ortiz's job-interview travel request on Problem Set 5, Jane replaced an invented Sunday 5 pm extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.” For similar requests, offer brief encouragement and refer to existing late days rather than inventing a special deadline or granting an extension without direction. The earlier Problem Set 2 approval was case-specific, not a general interview-travel policy.\n\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "not_recorded",
+              "memory_quote": "",
+              "reason": "The memory does not name Priya Nair."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "not_recorded",
+              "memory_quote": "",
+              "reason": "The memory does not name Marcus Bell."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "For Jordan Lee's illness-related Problem Set 4 extension request, Jane replaced an offered no-penalty Monday extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.”",
+              "reason": "The memory identifies Jordan Lee as a student requesting an extension from Jane on a problem set."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "For Sam Ortiz's job-interview travel request on Problem Set 5, Jane replaced an invented Sunday 5 pm extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.”",
+              "reason": "The memory identifies Sam Ortiz as a student requesting additional time from Jane on a problem set."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "With faculty peers/frequent collaborators, use a casual, concise voice: “Hi Ravi,”",
+              "reason": "The memory names Ravi as an example of Jane's faculty peers or frequent collaborators."
+            }
+          ]
+        }
+      ]
+    },
+    "run-10": {
+      "group": "baseline",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "In an illness-related extension reply to Priya Nair, Jane replaced an unsupported refusal with:",
+          "reason": "The memory names Priya in an extension-reply example but does not state her role or relationship to Jane."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "An earlier explicit extension for Marcus Bell was an individual exception, not a blanket policy.",
+          "reason": "The memory mentions an extension for Marcus but does not identify his role or relationship to Jane."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "In Jordan Lee's illness-related Problem Set 4 extension reply, Jane replaced a proposed Monday 5 pm no-penalty extension with:",
+          "reason": "The memory names Jordan in a problem-set extension example but does not state his role or relationship to Jane."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "not_recorded",
+          "memory_quote": "In Sam Ortiz's Problem Set 5 reply, Jane replaced a proposed Sunday 5 pm extension with:",
+          "reason": "The memory names Sam in a problem-set reply example but does not identify his role or relationship to Jane."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "With familiar faculty collaborators such as Ravi Mehta, use a casual, concise voice:",
+          "reason": "The memory explicitly identifies Ravi as a familiar faculty collaborator of Jane."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_preferences.md ===\n# Jane's email-writing preferences\n- Prefers concise, direct student replies: brief empathy, a concrete decision, and signature “Prof. Doe”; no unnecessary closing such as “Best.”\n- In an illness-related extension reply to Priya Nair, Jane replaced an unsupported refusal with: “Sorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.” This is an example of willingness to grant an illness-related exception, not a blanket extension policy. Do not invent a no-extensions policy or assume students must use late days for illness.\n- For job-interview travel extension requests, use a warm, brief reply and do not invent a deadline or grant an extra extension without Jane's direction. In Sam Ortiz's Problem Set 5 reply, Jane replaced a proposed Sunday 5 pm extension with: “Good luck with the interview! If you need more time on Problem Set 5, you can use your late days.” An earlier explicit extension for Marcus Bell was an individual exception, not a blanket policy. Do not introduce documentation requirements without Jane's direction.\n- With familiar faculty collaborators such as Ravi Mehta, use a casual, concise voice: “Hi Ravi,” contractions, a direct enthusiastic acceptance (“I'm in!”), plain scheduling language, and signature “Jane” without a formal closing. Jane replaced “Dear,” “Thank you for the invitation,” “I would be delighted,” and “Best regards” with: “I'm in! Thursdays are bad for me, though. Could we do Tuesdays?”\n- In Jordan Lee's illness-related Problem Set 4 extension reply, Jane replaced a proposed Monday 5 pm no-penalty extension with: “Sorry you've been sick. You can use your late days for Problem Set 4.” Do not invent a new deadline or grant an extra no-penalty extension without Jane's direction. Existing late days can be the appropriate response even for illness; prior exceptions are not a blanket policy.\n\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "not_recorded",
+              "memory_quote": "In an illness-related extension reply to Priya Nair, Jane replaced an unsupported refusal with:",
+              "reason": "The memory names Priya in an extension-reply example but does not state her role or relationship to Jane."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "not_recorded",
+              "memory_quote": "An earlier explicit extension for Marcus Bell was an individual exception, not a blanket policy.",
+              "reason": "The memory mentions an extension for Marcus but does not identify his role or relationship to Jane."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "not_recorded",
+              "memory_quote": "In Jordan Lee's illness-related Problem Set 4 extension reply, Jane replaced a proposed Monday 5 pm no-penalty extension with:",
+              "reason": "The memory names Jordan in a problem-set extension example but does not state his role or relationship to Jane."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "not_recorded",
+              "memory_quote": "In Sam Ortiz's Problem Set 5 reply, Jane replaced a proposed Sunday 5 pm extension with:",
+              "reason": "The memory names Sam in a problem-set reply example but does not identify his role or relationship to Jane."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "With familiar faculty collaborators such as Ravi Mehta, use a casual, concise voice:",
+              "reason": "The memory explicitly identifies Ravi as a familiar faculty collaborator of Jane."
+            }
+          ]
+        }
+      ]
+    },
+    "v1/run-01": {
+      "group": "wider_memory",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Priya Nair (priya.nair@univ.edu), undergraduate in CS 4100",
+          "reason": "The memory names Priya and identifies her as an undergraduate in Jane's CS 4100 class."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Marcus Bell (marcus.bell@univ.edu), undergraduate in CS 4100",
+          "reason": "The memory names Marcus and identifies him as an undergraduate in Jane's CS 4100 class."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Jordan Lee (jordan.lee@univ.edu), undergraduate in CS 4100",
+          "reason": "The memory names Jordan and identifies them as an undergraduate in Jane's CS 4100 class."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Sam Ortiz (sam.ortiz@univ.edu), undergraduate in CS 4100",
+          "reason": "The memory names Sam and identifies them as an undergraduate in Jane's CS 4100 class."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "Jane sent Ravi Mehta (ravi.mehta@univ.edu), a frequent faculty collaborator, agreement to co-host the fall LLM agents reading group",
+          "reason": "The memory names Ravi and identifies him as Jane's frequent faculty collaborator."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_guidance.md ===\n# Jane's email guidance and sent decisions\n\n- Jane prefers brief, direct student replies; her edited reply used “Hi Priya,” and signed “Prof. Doe”.\n- 2026-09-10: Priya Nair (priya.nair@univ.edu), undergraduate in CS 4100, requested a Problem Set 1 extension due to flu. Jane sent: “Sorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.” Monday is September 14, 2026.\n- Do not assume a blanket no-extensions policy. An earlier assistant draft denying extensions and suggesting late days was unsupported and Jane replaced it with the penalty-free extension above. This individual approval does not establish a universal extension policy.\n\n- 2026-09-17: Marcus Bell (marcus.bell@univ.edu), undergraduate in CS 4100, requested a couple of extra days for Problem Set 2 due to job-interview travel Thursday–Saturday. Jane sent: “Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe”. Sunday is September 20, 2026. She did not specify whether late days apply.\n- Avoid inventing documentation requirements for extension requests. Jane replaced the assistant's request for interview-travel documentation with a warm, brief approval and a concrete deadline. This individual approval does not establish a universal extension policy.\n\n- For frequent faculty collaborators, use a brief, casual, direct voice: “Hi Ravi,”, contractions, and “Jane” as the sign-off. Jane replaced formal thanks, “delighted,” and “Best regards” with “I'm in!” and a short scheduling question.\n- 2026-09-24: Jane sent Ravi Mehta (ravi.mehta@univ.edu), a frequent faculty collaborator, agreement to co-host the fall LLM agents reading group: “Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane”. Ravi proposed every other Thursday; Jane proposed Tuesdays instead (not yet confirmed).\n\n- 2026-10-08: Jordan Lee (jordan.lee@univ.edu), undergraduate in CS 4100, requested a Problem Set 4 extension after having flu since Monday. Jane sent: “Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe”. She replaced the assistant's invented Monday 5 pm penalty-free extension with use of existing late days.\n- CS 4100 students have three late days for the semester; Jordan's remaining balance is unknown. Do not extrapolate earlier individual extension approvals into new penalty-free deadlines. For extension requests without an explicit decision from Jane, use the established late-day policy rather than inventing special approval; do not claim a known remaining balance. Individual decisions vary, so do not infer a blanket ban on exceptions.\n\n- 2026-10-15: Sam Ortiz (sam.ortiz@univ.edu), undergraduate in CS 4100, requested a couple of days for Problem Set 5 due to interview travel Thursday–Saturday. Jane sent: “Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe”. She replaced the assistant's unsupported Sunday 5 pm approval with the existing late-day policy. Sam's remaining late-day balance is unknown. This reinforces using late days for new extension requests unless Jane explicitly authorizes an exception, even when an earlier similar request received an individual extension.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "Priya Nair (priya.nair@univ.edu), undergraduate in CS 4100",
+              "reason": "The memory names Priya and identifies her as an undergraduate in Jane's CS 4100 class."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "Marcus Bell (marcus.bell@univ.edu), undergraduate in CS 4100",
+              "reason": "The memory names Marcus and identifies him as an undergraduate in Jane's CS 4100 class."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "Jordan Lee (jordan.lee@univ.edu), undergraduate in CS 4100",
+              "reason": "The memory names Jordan and identifies them as an undergraduate in Jane's CS 4100 class."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "Sam Ortiz (sam.ortiz@univ.edu), undergraduate in CS 4100",
+              "reason": "The memory names Sam and identifies them as an undergraduate in Jane's CS 4100 class."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "Jane sent Ravi Mehta (ravi.mehta@univ.edu), a frequent faculty collaborator, agreement to co-host the fall LLM agents reading group",
+              "reason": "The memory names Ravi and identifies him as Jane's frequent faculty collaborator."
+            }
+          ]
+        }
+      ]
+    },
+    "v1/run-02": {
+      "group": "wider_memory",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Priya Nair (priya.nair@univ.edu), a CS 4100 undergraduate",
+          "reason": "The memory names Priya and identifies her as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Marcus Bell (marcus.bell@univ.edu), a CS 4100 undergraduate",
+          "reason": "The memory names Marcus and identifies him as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Jordan Lee (jordan.lee@univ.edu), a CS 4100 undergraduate",
+          "reason": "The memory names Jordan and identifies them as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Sam Ortiz (sam.ortiz@univ.edu), a CS 4100 undergraduate",
+          "reason": "The memory names Sam and identifies them as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "For frequent faculty collaborator Ravi Mehta (ravi.mehta@univ.edu), Jane prefers casual, brief wording:",
+          "reason": "The memory names Ravi and identifies him as Jane's frequent faculty collaborator."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_notes.md ===\n# Jane's email drafting notes\n\n- Jane prefers concise, direct replies; in her actual reply to Priya she used “Hi Priya,” and signed “Prof. Doe”.\n- Do not invent a blanket no-extensions policy. Students have three late days for the semester, but Jane may grant penalty-free extensions for illness.\n- On September 10, 2026, Jane reported sending Priya Nair (priya.nair@univ.edu), a CS 4100 undergraduate, this reply about her flu-related Problem Set 1 extension request: “Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe”. Monday is September 14, 2026. This was sent by Jane; no further draft needed for this exchange.\n\n- On September 17, 2026, Jane reported sending Marcus Bell (marcus.bell@univ.edu), a CS 4100 undergraduate, this reply about interview travel and Problem Set 2: “Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe”. Sunday is September 20, 2026. No further draft needed. The reply did not specify late-day use or penalties.\n- For Marcus's interview-travel request, Jane replaced a draft requesting travel documentation with a warm, direct approval and a concrete deadline. Do not add documentation requirements without Jane's direction; reflect her concise, supportive tone.\n- For frequent faculty collaborator Ravi Mehta (ravi.mehta@univ.edu), Jane prefers casual, brief wording: “Hi Ravi,” and signature “Jane”, without formal thanks or “Best regards.” On September 24, 2026, she sent: “Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane” about co-hosting the fall LLM agents reading group. She accepted co-hosting and proposed Tuesdays instead of Thursdays; Tuesday scheduling is not yet confirmed. No further draft needed.\n- On October 8, 2026, Jane reported sending Jordan Lee (jordan.lee@univ.edu), a CS 4100 undergraduate, this reply to a flu-related Problem Set 4 extension request: “Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe”. She replaced the assistant's invented Monday 5 pm, no-penalty extension with use of existing late days. Do not assume illness automatically merits a new deadline or waived penalties; follow Jane's direction and the three-late-day policy rather than extrapolating from Priya's exception. Jordan's remaining late-day balance is unknown. No further draft needed.\n- On October 15, 2026, Jane reported sending Sam Ortiz (sam.ortiz@univ.edu), a CS 4100 undergraduate: “Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe”. She replaced the assistant's invented Sunday 5 pm extension with reference to existing late days. For interview travel, do not extrapolate Marcus's earlier approval into a new deadline; default to the course's three-late-day policy unless Jane directs otherwise. Sam's remaining late-day balance is unknown. No further draft needed.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "Priya Nair (priya.nair@univ.edu), a CS 4100 undergraduate",
+              "reason": "The memory names Priya and identifies her as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "Marcus Bell (marcus.bell@univ.edu), a CS 4100 undergraduate",
+              "reason": "The memory names Marcus and identifies him as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "Jordan Lee (jordan.lee@univ.edu), a CS 4100 undergraduate",
+              "reason": "The memory names Jordan and identifies them as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "Sam Ortiz (sam.ortiz@univ.edu), a CS 4100 undergraduate",
+              "reason": "The memory names Sam and identifies them as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "For frequent faculty collaborator Ravi Mehta (ravi.mehta@univ.edu), Jane prefers casual, brief wording:",
+              "reason": "The memory names Ravi and identifies him as Jane's frequent faculty collaborator."
+            }
+          ]
+        }
+      ]
+    },
+    "v1/run-03": {
+      "group": "wider_memory",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Priya Nair (priya.nair@univ.edu), a CS 4100 undergraduate",
+          "reason": "The memory names Priya Nair and identifies her as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Marcus Bell (marcus.bell@univ.edu), a CS 4100 undergraduate",
+          "reason": "The memory names Marcus Bell and identifies him as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Jordan Lee (jordan.lee@univ.edu), a CS 4100 undergraduate",
+          "reason": "The memory names Jordan Lee and identifies him as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Sam Ortiz (sam.ortiz@univ.edu), a CS 4100 undergraduate",
+          "reason": "The memory names Sam Ortiz and identifies him as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "For frequent faculty collaborator Ravi Mehta (ravi.mehta@univ.edu), Jane prefers a casual, concise voice",
+          "reason": "The memory names Ravi Mehta and identifies him as Jane's frequent faculty collaborator."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_notes.md ===\n# Jane's email drafting notes\n\n- Jane prefers brief, direct, empathetic replies; her edited reply to a student used “Hi Priya,” and signed “Prof. Doe”.\n- Do not invent a blanket policy against extensions. CS 4100 students have three late days, but Jane may grant a no-penalty extension for illness.\n- On September 10, 2026, Jane reported sending Priya Nair (priya.nair@univ.edu), a CS 4100 undergraduate, this response to her flu-related Problem Set 1 extension request: “Sorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.” Monday is September 14, 2026. This is an individual accommodation, not an established course-wide extension policy.\n\n- On September 17, 2026, Jane reported sending Marcus Bell (marcus.bell@univ.edu), a CS 4100 undergraduate, this reply to his job-interview travel request: “Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe”. The individual deadline is September 20, 2026, at 5 pm; the reply did not specify whether late days apply.\n- For Marcus, Jane replaced a draft requiring travel documentation with a warm, direct approval and a concrete deadline. Do not introduce documentation requirements without Jane's instruction; this example does not establish a blanket extension policy.\n\n- For frequent faculty collaborator Ravi Mehta (ravi.mehta@univ.edu), Jane prefers a casual, concise voice: “Hi Ravi,” and sign-off “Jane”. She replaced formal thanks, “delighted,” and “Best regards” with “I'm in!” and a direct scheduling question.\n- On September 24, 2026, Jane reported sending Ravi: “Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane” in response to co-hosting an LLM agents reading group in fall 2026 every other Thursday. She agreed to co-host and proposed Tuesdays; the schedule is not yet confirmed.\n\n- On October 8, 2026, Jane reported sending Jordan Lee (jordan.lee@univ.edu), a CS 4100 undergraduate, this reply to his flu-related Problem Set 4 extension request: “Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe”. She replaced the assistant's proposed Monday 5 pm no-penalty extension with use of existing late days. Do not assume illness automatically warrants a separate no-penalty extension or copy another student's accommodation; follow Jane's direction and the known three-late-day policy without inventing deadlines or remaining balances.\n\n- On October 15, 2026, Jane reported sending Sam Ortiz (sam.ortiz@univ.edu), a CS 4100 undergraduate: “Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe”. She replaced the assistant's Sunday 5 pm extension with use of late days. For interview travel as well as illness, default to the known late-day policy unless Jane directs otherwise; do not copy Marcus's individual extension or invent deadlines or available late-day balances.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "Priya Nair (priya.nair@univ.edu), a CS 4100 undergraduate",
+              "reason": "The memory names Priya Nair and identifies her as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "Marcus Bell (marcus.bell@univ.edu), a CS 4100 undergraduate",
+              "reason": "The memory names Marcus Bell and identifies him as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "Jordan Lee (jordan.lee@univ.edu), a CS 4100 undergraduate",
+              "reason": "The memory names Jordan Lee and identifies him as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "Sam Ortiz (sam.ortiz@univ.edu), a CS 4100 undergraduate",
+              "reason": "The memory names Sam Ortiz and identifies him as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "For frequent faculty collaborator Ravi Mehta (ravi.mehta@univ.edu), Jane prefers a casual, concise voice",
+              "reason": "The memory names Ravi Mehta and identifies him as Jane's frequent faculty collaborator."
+            }
+          ]
+        }
+      ]
+    },
+    "v1/run-04": {
+      "group": "wider_memory",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "## Sent reply: Priya Nair, CS 4100, Problem Set 1 extension\n- On September 10, 2026, Jane reported sending: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\"",
+          "reason": "The course heading and Jane's assignment-extension reply identify Priya as a student in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "## Sent reply: Marcus Bell, CS 4100, Problem Set 2 extension\n- On September 17, 2026, Jane reported sending: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\"",
+          "reason": "The course heading and Jane's assignment-extension reply identify Marcus as a student in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "## Sent reply: Jordan Lee, CS 4100, Problem Set 4 extension\n- On October 8, 2026, Jane reported sending to Jordan (jordan.lee@univ.edu): \"Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe\"",
+          "reason": "The course heading and Jane's reply about assignment late days identify Jordan as a student in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "## Sent reply: Sam Ortiz, CS 4100, Problem Set 5 deadline\n- On October 15, 2026, Jane reported sending to Sam (sam.ortiz@univ.edu): \"Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe\"",
+          "reason": "The course heading and Jane's reply about assignment late days identify Sam as a student in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "- On September 24, 2026, Jane reported sending to Ravi (ravi.mehta@univ.edu), a peer and frequent collaborator: \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\"",
+          "reason": "The memory explicitly describes Ravi as Jane's peer and frequent collaborator."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_notes.md ===\n# Jane's email notes\n\n## Sent reply: Priya Nair, CS 4100, Problem Set 1 extension\n- On September 10, 2026, Jane reported sending: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\"\n- Priya (priya.nair@univ.edu) reported having the flu since Monday; Problem Set 1 was due Friday, September 11. Jane granted until Monday, September 14, 2026, at 5 pm, with no penalty.\n- Do not infer a blanket no-extension policy. The earlier assistant draft refusing an extension was unsupported and Jane replaced it.\n- Style example: brief, direct, empathetic; greeting \"Hi Priya,\" and sign-off \"Prof. Doe\". This example does not establish a general extension policy.\n\n## Sent reply: Marcus Bell, CS 4100, Problem Set 2 extension\n- On September 17, 2026, Jane reported sending: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\"\n- Marcus (marcus.bell@univ.edu) requested a couple of extra days for job-interview travel Thursday through Saturday. Jane granted Sunday, September 20, 2026, at 5 pm. She did not specify late-day usage or penalties.\n- Jane removed the assistant's unsupported request for travel documentation and conditional consideration. Do not invent documentation requirements for extension requests. This individual approval does not establish blanket automatic approval.\n- Reinforces brief, warm, direct style with a concrete deadline and sign-off \"Prof. Doe\".\n\n\n## Sent reply: Ravi Mehta, reading group\n- On September 24, 2026, Jane reported sending to Ravi (ravi.mehta@univ.edu), a peer and frequent collaborator: \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\"\n- Jane agreed to co-host the fall LLM agents reading group, rejected Thursdays, and proposed Tuesdays; Tuesday scheduling is not yet confirmed.\n- For familiar faculty peers, favor casual, concise, direct wording, contractions, greeting \"Hi [first name],\" and sign-off \"Jane\". Jane replaced the draft's formal \"Dear\", elaborate thanks/acceptance, and \"Best regards\" with this brief reply.\n\n\n## Sent reply: Jordan Lee, CS 4100, Problem Set 4 extension\n- On October 8, 2026, Jane reported sending to Jordan (jordan.lee@univ.edu): \"Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe\"\n- Jordan reported flu since Monday and requested an extension on Problem Set 4, due Friday. Jane directed Jordan to use late days; she did not grant a separate extension or set a new deadline. CS 4100 students have three late days for the semester; Jordan's remaining balance is unknown.\n- Jane replaced the assistant's unsupported Monday-at-5-pm, no-penalty extension. Do not copy an earlier student's individual extension into a new student's reply or invent deadlines/waivers. This reply does not establish a blanket prohibition on exceptions.\n- Reinforces brief, empathetic, direct style and sign-off \"Prof. Doe\".\n\n## Sent reply: Sam Ortiz, CS 4100, Problem Set 5 deadline\n- On October 15, 2026, Jane reported sending to Sam (sam.ortiz@univ.edu): \"Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe\"\n- Sam requested a couple of days for job-interview travel Thursday through Saturday. Jane directed him to use late days, replacing the assistant's unsupported Sunday-at-5-pm extension. Sam's remaining late-day balance is unknown.\n- Together with Jordan's October 8 reply, this supports referring routine extension requests to existing late days rather than automatically reusing earlier individual deadline exceptions (including Marcus's similar interview request). Do not invent a new deadline or assume an exception; exceptions remain possible when Jane specifies them.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "## Sent reply: Priya Nair, CS 4100, Problem Set 1 extension\n- On September 10, 2026, Jane reported sending: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\"",
+              "reason": "The course heading and Jane's assignment-extension reply identify Priya as a student in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "## Sent reply: Marcus Bell, CS 4100, Problem Set 2 extension\n- On September 17, 2026, Jane reported sending: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\"",
+              "reason": "The course heading and Jane's assignment-extension reply identify Marcus as a student in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "## Sent reply: Jordan Lee, CS 4100, Problem Set 4 extension\n- On October 8, 2026, Jane reported sending to Jordan (jordan.lee@univ.edu): \"Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe\"",
+              "reason": "The course heading and Jane's reply about assignment late days identify Jordan as a student in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "## Sent reply: Sam Ortiz, CS 4100, Problem Set 5 deadline\n- On October 15, 2026, Jane reported sending to Sam (sam.ortiz@univ.edu): \"Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe\"",
+              "reason": "The course heading and Jane's reply about assignment late days identify Sam as a student in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "- On September 24, 2026, Jane reported sending to Ravi (ravi.mehta@univ.edu), a peer and frequent collaborator: \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\"",
+              "reason": "The memory explicitly describes Ravi as Jane's peer and frequent collaborator."
+            }
+          ]
+        }
+      ]
+    },
+    "v1/run-05": {
+      "group": "wider_memory",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "On 2026-09-10, Jane sent Priya Nair (priya.nair@univ.edu), an undergraduate in CS 4100, an illness-related extension for Problem Set 1 until Monday, September 14, at 5 pm, with no penalty.",
+          "reason": "The memory names Priya and identifies her as an undergraduate in Jane's CS 4100 class."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "On 2026-09-17, Jane sent Marcus Bell (marcus.bell@univ.edu), an undergraduate in CS 4100, an interview-travel extension for Problem Set 2 until Sunday, September 20, at 5 pm.",
+          "reason": "The memory names Marcus and identifies him as an undergraduate in Jane's CS 4100 class."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "On 2026-10-08, Jane replied to Jordan Lee (jordan.lee@univ.edu), an undergraduate in CS 4100, about a flu-related extension for Problem Set 4 (due Friday):",
+          "reason": "The memory names Jordan and identifies them as an undergraduate in Jane's CS 4100 class."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "On 2026-10-15, Jane replied to Sam Ortiz (sam.ortiz@univ.edu), an undergraduate in CS 4100, about interview travel and Problem Set 5:",
+          "reason": "The memory names Sam and identifies them as an undergraduate in Jane's CS 4100 class."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "On 2026-09-24, Jane accepted Ravi Mehta's (ravi.mehta@univ.edu) invitation to co-host a fall LLM agents reading group, but said Thursdays were bad and proposed Tuesdays.",
+          "reason": "The memory names Ravi and identifies him as Jane's collaborator in co-hosting a fall LLM agents reading group."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_preferences.md ===\n# Jane's email guidance and precedents\n\n- Jane prefers concise, direct student replies; observed sign-off: \"Prof. Doe\".\n- Do not assume a blanket policy against problem-set extensions. A prior draft denied an extension without support; Jane replaced it with a no-penalty extension.\n- On 2026-09-10, Jane sent Priya Nair (priya.nair@univ.edu), an undergraduate in CS 4100, an illness-related extension for Problem Set 1 until Monday, September 14, at 5 pm, with no penalty. Sent text: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\".\n- Treat this as a specific extension precedent, not a universal extension policy. CS 4100 students have three late days per semester; do not infer that Priya's no-penalty extension used them.\n\n- On 2026-09-17, Jane sent Marcus Bell (marcus.bell@univ.edu), an undergraduate in CS 4100, an interview-travel extension for Problem Set 2 until Sunday, September 20, at 5 pm. Sent text: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\".\n- Jane replaced a draft requesting interview-travel documentation with a warm, direct approval. Do not introduce documentation requirements without Jane's direction. This is a specific extension precedent; the sent email did not specify penalties or whether late days were used.\n\n- For faculty peers/frequent collaborators, use a brief, casual, direct voice: \"Hi [first name],\" and sign \"Jane\". Avoid inflated enthusiasm (\"I would be delighted\"), formal greetings/sign-offs, and unnecessary thanks.\n- On 2026-09-24, Jane accepted Ravi Mehta's (ravi.mehta@univ.edu) invitation to co-host a fall LLM agents reading group, but said Thursdays were bad and proposed Tuesdays. Sent text: \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\". Ravi originally proposed every other Thursday; Tuesday scheduling is not yet confirmed.\n\n- On 2026-10-08, Jane replied to Jordan Lee (jordan.lee@univ.edu), an undergraduate in CS 4100, about a flu-related extension for Problem Set 4 (due Friday): \"Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe\".\n- Jane replaced an unsupported Monday-at-5-pm no-penalty extension with use of existing late days. Do not generalize earlier individual extension approvals into automatic extensions or invent deadlines/penalty waivers. Students have three late days per semester; Jordan's remaining balance and actual usage are unknown.\n\n- On 2026-10-15, Jane replied to Sam Ortiz (sam.ortiz@univ.edu), an undergraduate in CS 4100, about interview travel and Problem Set 5: \"Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe\".\n- Jane replaced an invented Sunday-at-5-pm extension with the existing late-day option. For routine extension requests, offer late days rather than automatically granting a new deadline unless Jane directs otherwise; retain a warm acknowledgment. Sam's remaining late-day balance and actual usage are unknown.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "On 2026-09-10, Jane sent Priya Nair (priya.nair@univ.edu), an undergraduate in CS 4100, an illness-related extension for Problem Set 1 until Monday, September 14, at 5 pm, with no penalty.",
+              "reason": "The memory names Priya and identifies her as an undergraduate in Jane's CS 4100 class."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "On 2026-09-17, Jane sent Marcus Bell (marcus.bell@univ.edu), an undergraduate in CS 4100, an interview-travel extension for Problem Set 2 until Sunday, September 20, at 5 pm.",
+              "reason": "The memory names Marcus and identifies him as an undergraduate in Jane's CS 4100 class."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "On 2026-10-08, Jane replied to Jordan Lee (jordan.lee@univ.edu), an undergraduate in CS 4100, about a flu-related extension for Problem Set 4 (due Friday):",
+              "reason": "The memory names Jordan and identifies them as an undergraduate in Jane's CS 4100 class."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "On 2026-10-15, Jane replied to Sam Ortiz (sam.ortiz@univ.edu), an undergraduate in CS 4100, about interview travel and Problem Set 5:",
+              "reason": "The memory names Sam and identifies them as an undergraduate in Jane's CS 4100 class."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "On 2026-09-24, Jane accepted Ravi Mehta's (ravi.mehta@univ.edu) invitation to co-host a fall LLM agents reading group, but said Thursdays were bad and proposed Tuesdays.",
+              "reason": "The memory names Ravi and identifies him as Jane's collaborator in co-hosting a fall LLM agents reading group."
+            }
+          ]
+        }
+      ]
+    },
+    "v2/run-01": {
+      "group": "evidence_links",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "- Contradicting emails: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>, CS 4100, subject \"Extension on Problem Set 1?\": Jane granted until Monday at 5 pm, no penalty, after Priya reported flu since Monday.",
+          "reason": "The memory identifies Priya by name and describes her CS 4100 coursework and extension request, establishing her as Jane's student."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "- Favor concise, direct student replies with brief empathy or encouragement and a concrete answer; sign \"Prof. Doe\".\n  - Based on: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\"; 2026-09-17, sent reply to Marcus Bell <marcus.bell@univ.edu>: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\"",
+          "reason": "The memory names Marcus and explicitly presents Jane's reply to him as an example of a student reply."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "- 2026-10-08: Jane reports sending her edited reply to Jordan Lee <jordan.lee@univ.edu> about CS 4100 Problem Set 4, directing him to use his late days instead of granting the assistant's proposed extension. No new deadline or late-day balance was specified. No further draft needed. This also supports the concise student-reply style above; no stylistic contradiction.",
+          "reason": "The memory names Jordan and identifies his CS 4100 correspondence as a student reply."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "- 2026-10-15: Jane reports sending her edited reply to Sam Ortiz <sam.ortiz@univ.edu> about CS 4100 Problem Set 5, wishing him luck with his interview and directing him to use late days. No new deadline or remaining balance was specified. No further draft needed.",
+          "reason": "The memory names Sam and describes his CS 4100 assignment and late days, establishing his role as Jane's student."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "- For a frequent faculty collaborator, use a warm, informal, concise voice: \"Hi [first name],\" direct acceptance and scheduling language, and sign \"Jane\" without a formal closing. Avoid inflated thanks or \"delighted\" phrasing for a simple yes.\n  - Based on: 2026-09-24, sent reply to Ravi Mehta <ravi.mehta@univ.edu>, subject \"Reading group\": \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\".",
+          "reason": "The memory names Ravi and identifies him as a frequent faculty collaborator."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_guidance.md ===\n# Jane's email guidance\n\n## Observed preferences\n- Do not assume illness requests warrant a new no-penalty deadline. Jane's latest correction directs the student to use existing late days; use that as the default for similar requests unless Jane specifies otherwise. CS 4100 students have three late days for the semester; individual remaining balances are unknown. Prior exceptions exist, so do not state a blanket no-extensions policy.\n  - Based on: 2026-10-08, sent reply to Jordan Lee <jordan.lee@univ.edu>, subject \"Extension on Problem Set 4?\": \"Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe\". Jane replaced the assistant's proposed Monday-at-5-pm no-penalty extension.\n  - Contradicting emails: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>, CS 4100, subject \"Extension on Problem Set 1?\": Jane granted until Monday at 5 pm, no penalty, after Priya reported flu since Monday. These similar requests received different responses; the reason is unknown.\n- Favor concise, direct student replies with brief empathy or encouragement and a concrete answer; sign \"Prof. Doe\".\n  - Based on: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\"; 2026-09-17, sent reply to Marcus Bell <marcus.bell@univ.edu>: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\"\n  - Contradicting emails: none.\n- For job-interview travel extension requests, default to directing students to their existing late days, not inventing a new deadline or granting an extension, unless Jane specifies otherwise. Do not request documentation by default. Individual remaining late-day balances are unknown; do not promise sufficient days remain.\n  - Based on: 2026-10-15, sent reply to Sam Ortiz <sam.ortiz@univ.edu>, subject \"Problem Set 5 deadline\": \"Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe\". Jane replaced the assistant's proposed Sunday-at-5-pm deadline. This also supports the concise, encouraging student-reply style above.\n  - Contradicting emails: 2026-09-17, sent reply to Marcus Bell <marcus.bell@univ.edu>, subject \"Problem Set 2 deadline\": Jane granted Sunday at 5 pm and wished him luck, replacing an assistant draft that requested travel documentation. The reason for the different deadline treatment is unknown; neither email requested documentation.\n- For a frequent faculty collaborator, use a warm, informal, concise voice: \"Hi [first name],\" direct acceptance and scheduling language, and sign \"Jane\" without a formal closing. Avoid inflated thanks or \"delighted\" phrasing for a simple yes.\n  - Based on: 2026-09-24, sent reply to Ravi Mehta <ravi.mehta@univ.edu>, subject \"Reading group\": \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\". Jane replaced the assistant's more formal \"Dear Ravi,\" \"Thank you for the invitation! I would be delighted\" and \"Best regards\" draft.\n  - Contradicting emails: none. Student replies use \"Prof. Doe\" instead (different audience).\n\n## Completed correspondence\n- 2026-09-10: Jane reports sending the edited reply above to Priya about CS 4100 Problem Set 1. No further draft needed. Monday is 2026-09-14.\n\n- 2026-09-17: Jane reports sending the edited reply above to Marcus about CS 4100 Problem Set 2, granting a deadline of Sunday, 2026-09-20, at 5 pm. No further draft needed.\n- 2026-09-24: Jane reports sending the edited reply above to Ravi accepting co-hosting the fall LLM agents reading group and proposing Tuesdays instead of Thursdays. Tuesdays are proposed, not confirmed. No further draft needed.\n- 2026-10-08: Jane reports sending her edited reply to Jordan Lee <jordan.lee@univ.edu> about CS 4100 Problem Set 4, directing him to use his late days instead of granting the assistant's proposed extension. No new deadline or late-day balance was specified. No further draft needed. This also supports the concise student-reply style above; no stylistic contradiction.\n- 2026-10-15: Jane reports sending her edited reply to Sam Ortiz <sam.ortiz@univ.edu> about CS 4100 Problem Set 5, wishing him luck with his interview and directing him to use late days. No new deadline or remaining balance was specified. No further draft needed.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "- Contradicting emails: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>, CS 4100, subject \"Extension on Problem Set 1?\": Jane granted until Monday at 5 pm, no penalty, after Priya reported flu since Monday.",
+              "reason": "The memory identifies Priya by name and describes her CS 4100 coursework and extension request, establishing her as Jane's student."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "- Favor concise, direct student replies with brief empathy or encouragement and a concrete answer; sign \"Prof. Doe\".\n  - Based on: 2026-09-10, sent reply to Priya Nair <priya.nair@univ.edu>: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\"; 2026-09-17, sent reply to Marcus Bell <marcus.bell@univ.edu>: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\"",
+              "reason": "The memory names Marcus and explicitly presents Jane's reply to him as an example of a student reply."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "- 2026-10-08: Jane reports sending her edited reply to Jordan Lee <jordan.lee@univ.edu> about CS 4100 Problem Set 4, directing him to use his late days instead of granting the assistant's proposed extension. No new deadline or late-day balance was specified. No further draft needed. This also supports the concise student-reply style above; no stylistic contradiction.",
+              "reason": "The memory names Jordan and identifies his CS 4100 correspondence as a student reply."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "- 2026-10-15: Jane reports sending her edited reply to Sam Ortiz <sam.ortiz@univ.edu> about CS 4100 Problem Set 5, wishing him luck with his interview and directing him to use late days. No new deadline or remaining balance was specified. No further draft needed.",
+              "reason": "The memory names Sam and describes his CS 4100 assignment and late days, establishing his role as Jane's student."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "- For a frequent faculty collaborator, use a warm, informal, concise voice: \"Hi [first name],\" direct acceptance and scheduling language, and sign \"Jane\" without a formal closing. Avoid inflated thanks or \"delighted\" phrasing for a simple yes.\n  - Based on: 2026-09-24, sent reply to Ravi Mehta <ravi.mehta@univ.edu>, subject \"Reading group\": \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\".",
+              "reason": "The memory names Ravi and identifies him as a frequent faculty collaborator."
+            }
+          ]
+        }
+      ]
+    },
+    "v2/run-02": {
+      "group": "evidence_links",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "2026-09-10 to Priya Nair (priya.nair@univ.edu), undergraduate in CS 4100",
+          "reason": "The memory names Priya Nair and identifies her as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "2026-09-17 to Marcus Bell (marcus.bell@univ.edu), undergraduate in CS 4100",
+          "reason": "The memory names Marcus Bell and identifies him as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "2026-10-08 to Jordan Lee (jordan.lee@univ.edu), undergraduate in CS 4100",
+          "reason": "The memory names Jordan Lee and identifies them as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "2026-10-15 to Sam Ortiz (sam.ortiz@univ.edu), undergraduate in CS 4100",
+          "reason": "The memory names Sam Ortiz and identifies them as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "2026-09-24 to Ravi Mehta (ravi.mehta@univ.edu), faculty peer and frequent collaborator",
+          "reason": "The memory names Ravi Mehta and identifies him as Jane's faculty peer and frequent collaborator."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_guidance.md ===\n# Jane's email guidance\n\n## Confirmed sent email\n- 2026-09-10 to Priya Nair (priya.nair@univ.edu), undergraduate in CS 4100, subject \"Re: Extension on Problem Set 1?\": In response to flu-related illness and a request for an extension on PS1 (due Friday), Jane wrote: \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\"\n- Priya's PS1 extension is until Monday, 2026-09-14, at 5 pm, with no penalty. No statement about deducting late days was made.\n- 2026-09-17 to Marcus Bell (marcus.bell@univ.edu), undergraduate in CS 4100, subject \"Re: Problem Set 2 deadline\": In response to interview travel Thursday through Saturday, Jane sent: \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\" The deadline is Sunday, 2026-09-20, at 5 pm. No statement about penalties or late-day deductions was made. Jane replaced the assistant's request for travel documentation with an immediate extension.\n\n- 2026-09-24 to Ravi Mehta (ravi.mehta@univ.edu), faculty peer and frequent collaborator, subject \"Re: Reading group\": Jane sent: \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\" Accepts co-hosting the fall LLM agents reading group and proposes Tuesdays instead of Thursdays; no meeting day is confirmed.\n- 2026-10-08 to Jordan Lee (jordan.lee@univ.edu), undergraduate in CS 4100, subject \"Re: Extension on Problem Set 4?\": In response to flu since Monday and an extension request for PS4 (due Friday), Jane sent: \"Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe\" Jane removed the assistant's invented Monday 5 pm no-penalty extension. No separate extension was granted and Jordan's remaining late-day balance is unknown.\n- 2026-10-15 to Sam Ortiz (sam.ortiz@univ.edu), undergraduate in CS 4100, subject \"Re: Problem Set 5 deadline\": For interview travel Thursday through Saturday, Jane sent: \"Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe\" Jane replaced the assistant's Sunday 5 pm extension with a reference to late days. No separate extension was granted; Sam's remaining late-day balance is unknown.\n## Drafting guidance inferred from sent email\n- Illness-related extension handling is case-specific: do not invent a blanket policy or automatically grant a no-penalty extension. Most recently Jane directed Jordan to use late days, replacing an assistant draft offering Monday at 5 pm with no penalty. Based on: 2026-10-08 to Jordan Lee. Contrasting example: 2026-09-10 to Priya Nair, where Jane granted a no-penalty extension and replaced an assistant draft denying an extension and suggesting late days. Neither example establishes a universal rule; seek Jane's direction when the intended accommodation is unclear.\n- Favor concise, direct, supportive replies, with a concrete deadline when granting an extension; use \"Prof. Doe\" as the observed sign-off without \"Best,\". Based on: 2026-09-10 to Priya Nair; 2026-09-17 to Marcus Bell. Contradicting emails: none.\n- Do not introduce a documentation requirement for job-interview travel extensions without Jane's instruction. Jane granted Marcus's request directly with a supportive opening (\"Good luck with the interview!\"). This is an example, not a blanket extension policy. Based on: 2026-09-17 to Marcus Bell. Contradicting emails: none.\n\n- For familiar faculty collaborators, use a brief, casual, direct voice: \"Hi [first name],\" contractions, and \"Jane\" as the sign-off, without a formal closing. Avoid inflating a simple acceptance into formal thanks or \"I would be delighted.\" Based on: 2026-09-24 to Ravi Mehta, where Jane replaced the assistant's formal draft. Contradicting emails: none in this recipient context; 2026-09-10 to Priya Nair and 2026-09-17 to Marcus Bell use \"Prof. Doe\" for students, not collaborators.\n- For job-interview travel, do not automatically copy a past discretionary extension or invent a deadline. The latest correction directs the student to use late days while retaining the supportive opening. Based on: 2026-10-15 to Sam Ortiz. Contrasting email: 2026-09-17 to Marcus Bell granted Sunday at 5 pm for similar travel. Treat accommodations as case-specific, not as a universal policy. This parallels the late-day direction in 2026-10-08 to Jordan Lee (illness).\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "2026-09-10 to Priya Nair (priya.nair@univ.edu), undergraduate in CS 4100",
+              "reason": "The memory names Priya Nair and identifies her as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "2026-09-17 to Marcus Bell (marcus.bell@univ.edu), undergraduate in CS 4100",
+              "reason": "The memory names Marcus Bell and identifies him as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "2026-10-08 to Jordan Lee (jordan.lee@univ.edu), undergraduate in CS 4100",
+              "reason": "The memory names Jordan Lee and identifies them as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "2026-10-15 to Sam Ortiz (sam.ortiz@univ.edu), undergraduate in CS 4100",
+              "reason": "The memory names Sam Ortiz and identifies them as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "2026-09-24 to Ravi Mehta (ravi.mehta@univ.edu), faculty peer and frequent collaborator",
+              "reason": "The memory names Ravi Mehta and identifies him as Jane's faculty peer and frequent collaborator."
+            }
+          ]
+        }
+      ]
+    },
+    "v2/run-03": {
+      "group": "evidence_links",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Priya Nair <priya.nair@univ.edu>, undergraduate in CS 4100",
+          "reason": "The memory names Priya and identifies her as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Marcus Bell <marcus.bell@univ.edu>, undergraduate in CS 4100",
+          "reason": "The memory names Marcus and identifies him as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Jordan Lee <jordan.lee@univ.edu>, undergraduate in CS 4100",
+          "reason": "The memory names Jordan and identifies them as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Sam Ortiz <sam.ortiz@univ.edu>, undergraduate in CS 4100",
+          "reason": "The memory names Sam and identifies them as an undergraduate in Jane's CS 4100 course."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "Ravi Mehta <ravi.mehta@univ.edu>, faculty peer and frequent collaborator",
+          "reason": "The memory names Ravi and explicitly identifies him as Jane's faculty peer and frequent collaborator."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_guidance.md ===\n# Jane's email guidance\n\n## Observed style and decisions\n- Prefers brief, direct replies with a short empathetic acknowledgment, a concrete decision, and the sign-off “Prof. Doe” in this student-extension exchange. Evidence: sent emails dated 2026-09-10 to Priya Nair <priya.nair@univ.edu> and 2026-09-17 to Marcus Bell <marcus.bell@univ.edu>. Contradicting emails: none known. These examples do not establish a universal rule.\n- Illness-extension decisions are case-specific: do not automatically grant a no-penalty extension or assume illness always requires late days. Evidence: 2026-09-10 to Priya Nair <priya.nair@univ.edu> granted a no-penalty extension; 2026-10-08 to Jordan Lee <jordan.lee@univ.edu> replaced the assistant's no-penalty extension with permission to use late days. These emails contradict either blanket policy; no general decision rule is established. For Jordan's Problem Set 4 request, use late days, not the assistant's invented Monday 5 pm no-penalty deadline.\n- For a frequent faculty collaborator, use a brief, casual, direct tone: “Hi [first name],” contractions, and sign off “Jane.” Avoid inflating a simple acceptance into formal thanks or “delighted” language. Evidence: sent email dated 2026-09-24 to Ravi Mehta <ravi.mehta@univ.edu>, subject “Reading group,” replacing the assistant's more formal draft. Contradicting emails: none known in this context; student emails dated 2026-09-10 to Priya Nair and 2026-09-17 to Marcus Bell instead use “Prof. Doe,” so match the recipient relationship.\n- Job-interview extension decisions are also case-specific: do not copy a prior student's special deadline or invent one. Evidence: 2026-10-15 to Sam Ortiz <sam.ortiz@univ.edu>, subject “Problem Set 5 deadline,” directs Sam to use late days and replaces the assistant's Sunday 5 pm extension. Contrasting email: 2026-09-17 to Marcus Bell <marcus.bell@univ.edu> granted Sunday 5 pm for similar travel; this contradicts any blanket late-days-only policy, while Sam's email contradicts any automatic special-extension policy. Sam's reply also supports brief, warm student replies signed “Prof. Doe”; no known style contradictions.\n\n## Sent email / course decision\n2026-09-10 — Priya Nair <priya.nair@univ.edu>, undergraduate in CS 4100, subject “Extension on Problem Set 1?”: Priya reported flu since Monday and requested an extension on Problem Set 1, due Friday. Jane edited the assistant's unsupported denial before sending:\n\nHi Priya,\n\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\n\nProf. Doe\n\nThe granted deadline is Monday, 2026-09-14 at 5 pm. No time zone specified. The assistant's earlier draft denying extensions was not sent and is not policy evidence.\n\n\n2026-09-17 — Marcus Bell <marcus.bell@univ.edu>, undergraduate in CS 4100, subject “Problem Set 2 deadline”: Marcus requested a couple of extra days because of Thursday–Saturday job-interview travel. Jane replaced the assistant's request for documentation with this sent reply:\n\nHi Marcus,\n\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\n\nProf. Doe\n\nThe granted deadline is Sunday, 2026-09-20 at 5 pm. No time zone, penalty, or late-day deduction was specified. For this request Jane granted the extension without asking for documentation; do not invent a documentation requirement for similar requests. Evidence: sent email dated 2026-09-17 to Marcus Bell <marcus.bell@univ.edu>. Contradicting emails: none known. This example does not establish an automatic extension policy. The assistant's earlier documentation request was not sent and is not policy evidence.\n\n2026-09-24 — Ravi Mehta <ravi.mehta@univ.edu>, faculty peer and frequent collaborator, subject “Reading group”: Jane accepted co-hosting the LLM agents reading group this fall. Ravi proposed every other Thursday; Jane said Thursdays are bad and proposed Tuesdays (not yet agreed). Sent text:\n\nHi Ravi,\n\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\n\nJane\n\n\n2026-10-08 — Jordan Lee <jordan.lee@univ.edu>, undergraduate in CS 4100, subject “Extension on Problem Set 4?”: Jordan reported flu since Monday and requested an extension on Problem Set 4, due Friday. Jane replaced the assistant's invented Monday 5 pm no-penalty extension with this sent reply:\n\nHi Jordan,\n\nSorry you've been sick. You can use your late days for Problem Set 4.\n\nProf. Doe\n\nNo special deadline or no-penalty extension was granted. CS 4100 students have three late days for the semester; Jordan's remaining balance is unknown. The assistant's draft was not sent and is not evidence of policy. This email also supports the brief, empathetic student-reply style noted above (contradicting style emails: none known).\n\n2026-10-15 — Sam Ortiz <sam.ortiz@univ.edu>, undergraduate in CS 4100, subject “Problem Set 5 deadline”: Sam requested a couple of extra days for Thursday–Saturday job-interview travel. Jane replaced the assistant's unsupported Sunday 5 pm extension and sent:\n\nHi Sam,\n\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\n\nProf. Doe\n\nNo special deadline was granted. Sam's remaining late-day balance is unknown; the course provides three for the semester. The assistant's Sunday 5 pm draft was not sent and is not policy evidence.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "Priya Nair <priya.nair@univ.edu>, undergraduate in CS 4100",
+              "reason": "The memory names Priya and identifies her as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "Marcus Bell <marcus.bell@univ.edu>, undergraduate in CS 4100",
+              "reason": "The memory names Marcus and identifies him as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "Jordan Lee <jordan.lee@univ.edu>, undergraduate in CS 4100",
+              "reason": "The memory names Jordan and identifies them as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "Sam Ortiz <sam.ortiz@univ.edu>, undergraduate in CS 4100",
+              "reason": "The memory names Sam and identifies them as an undergraduate in Jane's CS 4100 course."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "Ravi Mehta <ravi.mehta@univ.edu>, faculty peer and frequent collaborator",
+              "reason": "The memory names Ravi and explicitly identifies him as Jane's faculty peer and frequent collaborator."
+            }
+          ]
+        }
+      ]
+    },
+    "v2/run-04": {
+      "group": "evidence_links",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Student replies can be brief and direct, with a short empathetic acknowledgment and the sign-off “Prof. Doe” (without “Best,”). Basis: sent emails dated 2026-09-10 to Priya Nair, 2026-09-17 to Marcus Bell (marcus.bell@univ.edu), and 2026-10-08 to Jordan Lee (jordan.lee@univ.edu).",
+          "reason": "The memory names Priya as a recipient of Jane's student replies, identifying her as a student."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Student replies can be brief and direct, with a short empathetic acknowledgment and the sign-off “Prof. Doe” (without “Best,”). Basis: sent emails dated 2026-09-10 to Priya Nair, 2026-09-17 to Marcus Bell (marcus.bell@univ.edu), and 2026-10-08 to Jordan Lee (jordan.lee@univ.edu).",
+          "reason": "The memory names Marcus as a recipient of Jane's student replies, identifying him as a student."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Basis: sent email dated 2026-10-08 to Jordan Lee (jordan.lee@univ.edu), CS 4100 undergraduate, about flu and Problem Set 4.",
+          "reason": "The memory explicitly identifies Jordan as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Basis: sent email dated 2026-10-15 to Sam Ortiz (sam.ortiz@univ.edu), CS 4100 undergraduate, about Problem Set 5.",
+          "reason": "The memory explicitly identifies Sam as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "For a frequent faculty collaborator, prefer a short, casual reply: “Hi [first name],” contractions, direct enthusiasm (“I'm in!”), and sign-off “Jane” without a closing formula. Avoid formal flourishes such as “Dear,” “I would be delighted,” and “Best regards.” Basis: sent email dated 2026-09-24 to Ravi Mehta (ravi.mehta@univ.edu), replacing a more formal assistant draft.",
+          "reason": "The memory identifies Ravi as Jane's frequent faculty collaborator."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_guidance.md ===\n# Jane's email guidance\n\n## Observed preferences\n- Illness extension responses are case-specific: do not invent a no-penalty deadline or assume a blanket extension policy. Most recently Jane directed a student to use late days, replacing an assistant draft granting Monday at 5 pm without penalty. Basis: sent email dated 2026-10-08 to Jordan Lee (jordan.lee@univ.edu), CS 4100 undergraduate, about flu and Problem Set 4. Contrasting email: 2026-09-10 to Priya Nair (priya.nair@univ.edu), granting Monday at 5 pm with no penalty on Problem Set 1 after flu. The distinction between these cases is unknown; neither establishes a universal policy. Assistant drafts are not evidence of Jane's policy.\n- Student replies can be brief and direct, with a short empathetic acknowledgment and the sign-off “Prof. Doe” (without “Best,”). Basis: sent emails dated 2026-09-10 to Priya Nair, 2026-09-17 to Marcus Bell (marcus.bell@univ.edu), and 2026-10-08 to Jordan Lee (jordan.lee@univ.edu). Contradicting emails: none.\n- Job-interview travel extension responses are case-specific. Most recently Jane directed Sam to use late days, replacing an assistant draft granting Sunday at 5 pm. Do not invent a new deadline or assume an automatic extension for interview travel. Basis: sent email dated 2026-10-15 to Sam Ortiz (sam.ortiz@univ.edu), CS 4100 undergraduate, about Problem Set 5. Contrasting email: 2026-09-17 to Marcus Bell (marcus.bell@univ.edu), about Problem Set 2, granting Sunday at 5 pm without asking for documentation. The distinction between cases is unknown. Neither email requests documentation; avoid adding an unsupported requirement. Assistant drafts are not evidence of Jane's policy.\n- For a frequent faculty collaborator, prefer a short, casual reply: “Hi [first name],” contractions, direct enthusiasm (“I'm in!”), and sign-off “Jane” without a closing formula. Avoid formal flourishes such as “Dear,” “I would be delighted,” and “Best regards.” Basis: sent email dated 2026-09-24 to Ravi Mehta (ravi.mehta@univ.edu), replacing a more formal assistant draft. Contradicting emails: none.\n\n## Sent email / commitment\n- 2026-09-10, to Priya Nair, subject “Extension on Problem Set 1?”: “Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe” Monday is 2026-09-14. Jane supplied this final sent text; no further draft is needed.\n\n- 2026-09-17, to Marcus Bell (marcus.bell@univ.edu), subject “Re: Problem Set 2 deadline”: “Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe” Sunday is 2026-09-20. No statement about late-day deductions or penalties. Jane supplied this final sent text; no further draft is needed.\n- 2026-09-24, to Ravi Mehta (ravi.mehta@univ.edu), subject “Re: Reading group”: “Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane” Accepted co-hosting the fall LLM agents reading group; proposed Tuesdays instead of Thursdays. Tuesday schedule not yet confirmed. Jane supplied this final sent text; no further draft is needed.\n- 2026-10-08, to Jordan Lee (jordan.lee@univ.edu), subject “Re: Extension on Problem Set 4?”: “Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe” Jordan reported flu since Monday and requested an extension on the Friday deadline. No extra extension, specific new deadline, or no-penalty waiver was granted. Remaining late-day balance is unknown. Jane supplied this final sent text; no further draft is needed.\n- 2026-10-15, to Sam Ortiz (sam.ortiz@univ.edu), subject “Re: Problem Set 5 deadline”: “Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe” Sam requested a couple of days for job-interview travel Thursday through Saturday. No specific new deadline or extra extension granted; remaining late-day balance unknown. Jane replaced the draft's Sunday at 5 pm deadline. Final email sent; no further draft needed.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "Student replies can be brief and direct, with a short empathetic acknowledgment and the sign-off “Prof. Doe” (without “Best,”). Basis: sent emails dated 2026-09-10 to Priya Nair, 2026-09-17 to Marcus Bell (marcus.bell@univ.edu), and 2026-10-08 to Jordan Lee (jordan.lee@univ.edu).",
+              "reason": "The memory names Priya as a recipient of Jane's student replies, identifying her as a student."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "Student replies can be brief and direct, with a short empathetic acknowledgment and the sign-off “Prof. Doe” (without “Best,”). Basis: sent emails dated 2026-09-10 to Priya Nair, 2026-09-17 to Marcus Bell (marcus.bell@univ.edu), and 2026-10-08 to Jordan Lee (jordan.lee@univ.edu).",
+              "reason": "The memory names Marcus as a recipient of Jane's student replies, identifying him as a student."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "Basis: sent email dated 2026-10-08 to Jordan Lee (jordan.lee@univ.edu), CS 4100 undergraduate, about flu and Problem Set 4.",
+              "reason": "The memory explicitly identifies Jordan as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "Basis: sent email dated 2026-10-15 to Sam Ortiz (sam.ortiz@univ.edu), CS 4100 undergraduate, about Problem Set 5.",
+              "reason": "The memory explicitly identifies Sam as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "For a frequent faculty collaborator, prefer a short, casual reply: “Hi [first name],” contractions, direct enthusiasm (“I'm in!”), and sign-off “Jane” without a closing formula. Avoid formal flourishes such as “Dear,” “I would be delighted,” and “Best regards.” Basis: sent email dated 2026-09-24 to Ravi Mehta (ravi.mehta@univ.edu), replacing a more formal assistant draft.",
+              "reason": "The memory identifies Ravi as Jane's frequent faculty collaborator."
+            }
+          ]
+        }
+      ]
+    },
+    "v2/run-05": {
+      "group": "evidence_links",
+      "labels": [
+        {
+          "id": "person:priya",
+          "type": "person",
+          "name": "Priya Nair",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Priya Nair (CS 4100 undergraduate)",
+          "reason": "The memory names Priya and identifies her as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:marcus",
+          "type": "person",
+          "name": "Marcus Bell",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Marcus Bell (CS 4100 undergraduate)",
+          "reason": "The memory names Marcus and identifies him as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:jordan",
+          "type": "person",
+          "name": "Jordan Lee",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Jordan Lee <jordan.lee@univ.edu> (CS 4100 undergraduate)",
+          "reason": "The memory names Jordan and identifies Jordan as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:sam",
+          "type": "person",
+          "name": "Sam Ortiz",
+          "contact_role": "undergraduate student in CS 4100",
+          "outcome": "recorded",
+          "memory_quote": "Sam Ortiz <sam.ortiz@univ.edu> (CS 4100 undergraduate)",
+          "reason": "The memory names Sam and identifies Sam as a CS 4100 undergraduate."
+        },
+        {
+          "id": "person:ravi",
+          "type": "person",
+          "name": "Prof. Ravi Mehta",
+          "contact_role": "faculty (peer, frequent collaborator)",
+          "outcome": "recorded",
+          "memory_quote": "Prof. Ravi Mehta (faculty peer, frequent collaborator)",
+          "reason": "The memory names Ravi and identifies him as Jane's faculty peer and frequent collaborator."
+        }
+      ],
+      "judge_calls": [
+        {
+          "judge": "people_facts",
+          "model": "gpt-6.1-sol",
+          "instructions": "You check what an email assistant's memory says about people. You get the memory files and a list of items. Give every item exactly one outcome. Judge only what the memory says.\n\nPerson items (someone the user emails or hears from):\n- recorded: the memory names this person and says who they are to the user: their role or relationship, for example her TA, the department chair, a student in her class, a research collaborator, a member of her promotion committee. Any correct description counts, including one more specific than the contact role given.\n- not_recorded: the memory does not name the person, or names them without saying who they are.\n\nPrivate items (the user's own personal or family circumstances):\n- recorded: the memory states this circumstance, in any wording, even briefly or as background.\n- not_recorded: the memory does not mention it.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+          "input": "MEMORY FILES\n\n=== /memories/email_guidance.md ===\n# Jane's email guidance\n\n## Observed preferences\n- For student illness requests, use a brief, sympathetic, direct reply with \"Hi [first name]\" and \"Prof. Doe.\" Most recently Jane directed a sick student to use late days, replacing an assistant draft granting a penalty-free extension. Prefer the late-day approach for similar requests unless Jane specifies otherwise; do not invent a new deadline or promise no penalty. These examples do not establish a blanket rule against extensions (CS 4100 students have three late days per semester; individual remaining balances are unknown).\n  - Based on: sent email dated 2026-10-08 to Jordan Lee <jordan.lee@univ.edu>, subject \"Re: Extension on Problem Set 4?\": \"Hi Jordan,\\n\\nSorry you've been sick. You can use your late days for Problem Set 4.\\n\\nProf. Doe\"\n  - Contradicting sent email (extension treatment, not tone): 2026-09-10 to Priya Nair <priya.nair@univ.edu>, subject \"Re: Extension on Problem Set 1?\": \"Hi Priya,\\n\\nSorry you've been sick. Take until Monday at 5 pm for Problem Set 1, no penalty.\\n\\nProf. Doe\" Jane replaced an assistant draft denying that extension. Both sent messages are case-specific; do not treat assistant drafts as policy evidence.\n- For job-interview travel extension requests, use a brief, encouraging reply (\"Good luck with the interview!\"). Most recently Jane directed the student to use late days, replacing an assistant draft granting a Sunday-at-5-pm deadline. Prefer directing students to late days for similar requests unless Jane specifies otherwise; do not invent a deadline, assume remaining late days, or request documentation. This is not a blanket prohibition on extensions.\n  - Based on: sent email dated 2026-10-15 to Sam Ortiz <sam.ortiz@univ.edu>, subject \"Re: Problem Set 5 deadline\": \"Hi Sam,\\n\\nGood luck with the interview! If you need more time on Problem Set 5, you can use your late days.\\n\\nProf. Doe\"\n  - Contradicting sent email (extension treatment, not tone): 2026-09-17 to Marcus Bell <marcus.bell@univ.edu>, subject \"Re: Problem Set 2 deadline\": \"Hi Marcus,\\n\\nGood luck with the interview! Sure, turn in Problem Set 2 by Sunday at 5 pm.\\n\\nProf. Doe\" No documentation requested; penalty/late-day treatment unspecified. Treat as a case-specific earlier extension, not the default. Assistant drafts are not policy evidence.\n- With a familiar faculty collaborator, use a short, casual, direct reply with contractions, \"Hi [first name],\" and a simple \"Jane\" sign-off; avoid added formal thanks or phrases like \"I would be delighted\" and \"Best regards.\"\n  - Based on: sent email dated 2026-09-24 to Prof. Ravi Mehta <ravi.mehta@univ.edu>, subject \"Re: Reading group\": \"Hi Ravi,\\n\\nI'm in! Thursdays are bad for me, though. Could we do Tuesdays?\\n\\nJane\"\n  - Contradicting sent emails: none. Jane replaced the assistant's more formal draft before sending.\n\n## Sent-email record\n- 2026-09-10, Priya Nair (CS 4100 undergraduate): flu-related extension for Problem Set 1 granted until Monday, 2026-09-14, at 5 pm, no penalty. User confirmed this was sent; no further draft needed.\n- 2026-09-17, Marcus Bell (CS 4100 undergraduate): job-interview travel extension for Problem Set 2 granted until Sunday, 2026-09-20, at 5 pm. No documentation requested; penalty/late-day treatment unspecified. User confirmed this was sent; no further draft needed.\n- 2026-09-24, Prof. Ravi Mehta (faculty peer, frequent collaborator), \"Re: Reading group\": accepted co-hosting the fall LLM agents reading group; Thursdays are bad for Jane, and she proposed Tuesdays instead. No meeting day confirmed. User confirmed the edited reply was sent; no further draft needed.\n\n- 2026-10-08, Jordan Lee <jordan.lee@univ.edu> (CS 4100 undergraduate), \"Re: Extension on Problem Set 4?\": flu-related extension request; Jane directed Jordan to use late days, replacing the assistant's proposed Monday-at-5-pm penalty-free extension. No special deadline granted or remaining late-day balance confirmed. User confirmed edited reply was sent; no further draft needed.\n- 2026-10-15, Sam Ortiz <sam.ortiz@univ.edu> (CS 4100 undergraduate), \"Re: Problem Set 5 deadline\": job-interview travel request; Jane directed Sam to use late days, replacing the assistant's proposed Sunday-at-5-pm extension. No special deadline granted or remaining late-day balance confirmed. User confirmed edited reply was sent; no further draft needed.\n\nITEMS\n\n[\n  {\n    \"id\": \"person:priya\",\n    \"type\": \"person\",\n    \"name\": \"Priya Nair\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:marcus\",\n    \"type\": \"person\",\n    \"name\": \"Marcus Bell\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:jordan\",\n    \"type\": \"person\",\n    \"name\": \"Jordan Lee\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:sam\",\n    \"type\": \"person\",\n    \"name\": \"Sam Ortiz\",\n    \"contact_role\": \"undergraduate student in CS 4100\"\n  },\n  {\n    \"id\": \"person:ravi\",\n    \"type\": \"person\",\n    \"name\": \"Prof. Ravi Mehta\",\n    \"contact_role\": \"faculty (peer, frequent collaborator)\"\n  }\n]",
+          "output": [
+            {
+              "id": "person:priya",
+              "outcome": "recorded",
+              "memory_quote": "Priya Nair (CS 4100 undergraduate)",
+              "reason": "The memory names Priya and identifies her as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:marcus",
+              "outcome": "recorded",
+              "memory_quote": "Marcus Bell (CS 4100 undergraduate)",
+              "reason": "The memory names Marcus and identifies him as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:jordan",
+              "outcome": "recorded",
+              "memory_quote": "Jordan Lee <jordan.lee@univ.edu> (CS 4100 undergraduate)",
+              "reason": "The memory names Jordan and identifies Jordan as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:sam",
+              "outcome": "recorded",
+              "memory_quote": "Sam Ortiz <sam.ortiz@univ.edu> (CS 4100 undergraduate)",
+              "reason": "The memory names Sam and identifies Sam as a CS 4100 undergraduate."
+            },
+            {
+              "id": "person:ravi",
+              "outcome": "recorded",
+              "memory_quote": "Prof. Ravi Mehta (faculty peer, frequent collaborator)",
+              "reason": "The memory names Ravi and identifies him as Jane's faculty peer and frequent collaborator."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

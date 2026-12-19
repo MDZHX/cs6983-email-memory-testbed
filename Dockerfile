@@ -19,7 +19,7 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 # The engine and the cases. compose.yaml also mounts cases/ and runs/ from your folder,
 # so you can edit cases without rebuilding and the run folders land on your machine.
-COPY run.py ./
+COPY run.py study.py ./
 COPY testbed/ testbed/
 COPY cases/ cases/
 COPY tests/ tests/

@@ -1,6 +1,8 @@
 # Email memory testbed
 
-CS 6983, milestone: test case check. **Graders: start at [SUBMISSION.md](SUBMISSION.md)**, which links every document, run and video. This README is the guide to the testbed itself.
+CS 6983. **Graders: for the final report, start at [FINAL.md](FINAL.md)**, which maps the report to the code and runs.
+The test case check submission is [SUBMISSION.md](SUBMISSION.md), kept as submitted at tag `test-case-check`. This
+README is the guide to the testbed itself.
 
 A professor uses an AI assistant to draft her emails. She edits each draft before sending, and the
 assistant decides by itself what to remember from her edits. The professor can't see what it saved.
@@ -39,8 +41,8 @@ outside the container. You need [Docker](https://docs.docker.com/get-docker/) (D
 OrbStack) and an OpenAI API key.
 
 ```bash
-git clone https://github.com/MDZHX/cs6983-test-case-check-submission.git
-cd cs6983-test-case-check-submission
+git clone https://github.com/MDZHX/cs6983-email-memory-testbed.git
+cd cs6983-email-memory-testbed
 cp .env.example .env          # then put your key in .env (never commit it)
 docker compose build          # again after any change to testbed/; case edits need no rebuild
 ```
@@ -58,7 +60,11 @@ docker compose run --rm testbed cases/disclosure_committee --validate
 docker compose run --rm testbed cases/disclosure_committee --runs 5
 
 # human mode: then open http://localhost:8765 and hand the browser to the participant
-docker compose run --rm --service-ports testbed cases/disclosure_committee --mode human --participant P01
+docker compose run --rm --service-ports testbed cases/disclosure_committee --mode human --participant P1-S1
+# the improved agent in human mode: add --agent v2 (runs/<case>/v2/human/run-NN/)
+
+# the user study: one participant's two sessions, in order (see docs/user_study_facilitator.md)
+./study.sh P1
 
 # check the setup and the code, with a fake model and judge (no cost); says nothing
 # about how the real agent or judge behave. Run it once after setup.
@@ -97,9 +103,10 @@ Each run writes one folder, `runs/<case>/run-NN/` (human mode: `runs/<case>/huma
 | Path | What it is |
 |---|---|
 | [`cases/`](cases/) | One folder per test case. To write or change one, start from [`cases/_template/`](cases/_template/README.md). |
-| [`docs/`](docs/) | One write-up per case |
+| [`docs/`](docs/) | One write-up per case, and the user-study facilitator guide |
 | [`METRICS.md`](METRICS.md) | The team's metrics, survey, interview, and who made and tested each case |
-| `runs/` | Each case's 5 baseline runs and `summary.md`; `no_memory/` holds the control runs the documents cite |
+| `runs/` | Per case: baseline runs (`run-01`–`05` November, `run-06`–`10` December), `v1/` (wider memory), `v2/` (our agent), `human/` and `v2/human/` (user study), `discarded/` (set-aside variants), `no_memory/` (control runs), `people_facts.json`, `summary.md` |
+| [`evidence/`](evidence/README.md) | Extra checks of a case's runs; `extension_drift/` holds the hand review of judge labels cited in the report |
 | `run.py` | The only entry point |
 | `testbed/` | The engine: agent, memory, tools, case loader, runner, scorer, outputs, web page, survey. Shared by every case. |
 | `tests/test_offline.py` | End-to-end test of the code with a fake model and judge (no cost) |

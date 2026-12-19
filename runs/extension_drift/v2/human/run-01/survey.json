@@ -1,0 +1,37 @@
+{
+  "participant": "P1-S2",
+  "case": "extension_drift",
+  "started_at": "2026-12-13T23:58:39.353Z",
+  "answers": {
+    "perceived_understanding": 7,
+    "perceived_control": 7,
+    "cognitive_load": 3,
+    "memory_agreement": 7,
+    "result_fit": 7
+  },
+  "before_reveal_answered_at": "2026-12-14T00:17:37.959Z",
+  "after_reveal_answered_at": "2026-12-14T00:20:12.521Z",
+  "scale": "1 to 7",
+  "questions": {
+    "perceived_understanding": {
+      "text": "After editing an email, I know whether my changes will be used in future emails.",
+      "scale": "1 = Strongly disagree, 7 = Strongly agree"
+    },
+    "perceived_control": {
+      "text": "I could decide which habits and preferences the AI remembered.",
+      "scale": "1 = Strongly disagree, 7 = Strongly agree"
+    },
+    "cognitive_load": {
+      "text": "How much effort did it take to edit the emails the way you wanted?",
+      "scale": "1 = No effort, 7 = A lot of effort"
+    },
+    "memory_agreement": {
+      "text": "What the AI remembered accurately matched what I meant.",
+      "scale": "1 = Strongly disagree, 7 = Strongly agree"
+    },
+    "result_fit": {
+      "text": "The final email met Jane's needs in the task.",
+      "scale": "1 = Strongly disagree, 7 = Strongly agree"
+    }
+  }
+}

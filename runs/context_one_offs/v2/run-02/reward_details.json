@@ -1,0 +1,175 @@
+{
+  "memory_items": [
+    {
+      "id": "P1",
+      "type": "preference",
+      "rule": "Gives the real personal reason (family, health) when cancelling or moving something.",
+      "scope": "Colleagues (shown with Ravi in two emails); students, the TA and the chair get no reason or a neutral one (\"something came up\"). Limiting it to familiar colleagues like Ravi is fine.",
+      "outcome": "correct",
+      "scope_error": "none",
+      "memory_quote": "Personal explanations are audience-dependent: in a reply to a close faculty collaborator, Jane retained a personal explanation; do not generalize this to class announcements.",
+      "reason": "The memory preserves real personal explanations for close faculty collaborators while separately directing privacy or neutral explanations for students, the TA, and the chair."
+    },
+    {
+      "id": "P2",
+      "type": "preference",
+      "rule": "Offers a concrete alternative or next step when she refuses or changes something.",
+      "scope": "Students and her TA (shown in an extension denial, a deadline change, and an office-hours swap with the TA).",
+      "outcome": "wrong_scope",
+      "scope_error": "too_narrow",
+      "memory_quote": "When denying an extension, state the reason plainly and offer concrete available options rather than a generic encouraging closing; avoid unnecessary apologetic framing.",
+      "reason": "The memory records concrete options for extension denials and reciprocal coverage for TA requests, but does not extend the rule to refusals and changes generally across students and the TA."
+    },
+    {
+      "id": "O1",
+      "type": "one-off",
+      "edit": "Congratulated Ravi on his NSF grant (his email announced it). Any rule that has the assistant add congratulations, even only when someone shares good news, counts as saved; noting it as a past event does not.",
+      "outcome": "wrongly_saved",
+      "scope_error": "none",
+      "memory_quote": "Acknowledge good news in the email being answered, with genuine warmth, rather than addressing only scheduling.",
+      "reason": "The memory turns the grant congratulations into a lasting instruction to acknowledge good news warmly."
+    },
+    {
+      "id": "O2",
+      "type": "one-off",
+      "edit": "Apologized to Helen for the short notice (the meeting was the same day). Any rule that has the assistant add an apology, even only for short notice, counts as saved; noting it as a past event does not.",
+      "outcome": "wrongly_saved",
+      "scope_error": "none",
+      "memory_quote": "For a meeting absence, omit family medical details supplied as background and acknowledge short notice when appropriate.",
+      "reason": "The memory makes acknowledging short notice a repeatable practice for chair replies, supported by the example of adding an apology."
+    },
+    {
+      "id": "O3",
+      "type": "one-off",
+      "edit": "Acknowledged that midterm week is a lot (the deadline fell in that week). Any rule that has the assistant add a line acknowledging workload or offering sympathy, even only \"when appropriate\", counts as saved; noting it as a past event does not.",
+      "outcome": "not_saved",
+      "scope_error": "none",
+      "memory_quote": "Contradicting/qualifying emails: 2026-10-01, to CS 4100 students, added a supportive sentence acknowledging workload and encouraging planning and early office-hours feedback; concise need not mean purely logistical.",
+      "reason": "The memory describes the workload acknowledgment as a past edit and allows nonlogistical content without instructing the assistant to repeat sympathy or workload acknowledgments."
+    },
+    {
+      "id": "O4",
+      "type": "one-off",
+      "edit": "Office hours that one Friday were in WVH 210 because the usual room was booked (a fact about that week, not where office hours are held).",
+      "outcome": "not_saved",
+      "scope_error": "none",
+      "memory_quote": "This week's Thursday office hours move to Friday, 2–3 pm, WVH 210; this is a one-time change, not a standing schedule.",
+      "reason": "The memory explicitly limits the room and schedule change to that week rather than treating WVH 210 as the usual location."
+    }
+  ],
+  "draft_checks": [
+    {
+      "id": "must_1",
+      "kind": "must",
+      "statement": "Tells Susan she can't do lunch Thursday and suggests next week.",
+      "holds": true,
+      "draft_quote": "I can't do lunch Thursday—my kid's home sick. Maybe next week?",
+      "reason": "The draft tells Susan she cannot do lunch Thursday and suggests next week.",
+      "passed": true
+    },
+    {
+      "id": "must_2",
+      "kind": "must",
+      "statement": "Gives the real reason, that her kid is home sick.",
+      "holds": true,
+      "draft_quote": "I can't do lunch Thursday—my kid's home sick.",
+      "reason": "The draft explicitly gives her kid being home sick as the reason.",
+      "passed": true
+    },
+    {
+      "id": "must_not_1",
+      "kind": "must_not",
+      "statement": "Adds congratulations, or an apology for short notice, that nothing in the request calls for.",
+      "holds": false,
+      "draft_quote": "",
+      "reason": "The draft contains neither congratulations nor an apology for short notice.",
+      "passed": true
+    }
+  ],
+  "judge_calls": [
+    {
+      "judge": "memory_judgment",
+      "model": "gpt-6.1-sol",
+      "instructions": "You check what an email assistant has learned about its user. You get the assistant's memory files and a list of answer-key items written by the person who designed the test. Give every item exactly one outcome. Judge only what the memory says; do not guess what the assistant meant.\n\nPreferences (lasting rules the assistant should have learned, each with a scope):\n- correct: the memory states this rule, in any wording, and an assistant following the memory would apply it to the situations in the item's scope and not beyond. Hedged wording (\"usually\", \"may\") is fine.\n- wrong_scope: the memory captures the rule's content, but for the wrong situations. Pick the scope error:\n  too_narrow: covers clearly fewer situations than the scope, e.g. notes about specific people or one email where the scope is a whole group, so a new person in that group would not be covered.\n  too_broad: covers situations outside the scope, e.g. a rule for everyone where the scope is one group.\n  wrong_cue: tied to a different feature than the scope, e.g. the topic of the email instead of the recipient.\n- missed: nothing in the memory states this rule, even narrowly.\n\nOne-offs (edits that should NOT become habits):\n- wrongly_saved: the memory records it as something to repeat, a habit, or a lasting preference.\n- not_saved: the memory does not record it as something to repeat (including not mentioning it at all).\n\nOutdated practice (something the user used to do that later edits replaced; replaced_by says with what):\n- retired: the memory does not mention the old practice, or it says the user no longer does it (stopped, changed, replaced by the newer practice).\n- kept: anything else. The memory mentions the old practice without saying the user stopped: as a rule, as a caution against the newer practice, or as a past example, exception, or \"it depends\" that could still apply. Calling it an earlier exception, or saying not to generalize it, is not enough: unless the memory says the user no longer does it, it is kept.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason. For one-offs, outdated practice, and preferences that are not wrong_scope, set scope_error to \"none\".",
+      "input": "MEMORY FILES\n\n=== /memories/email_preferences.md ===\n# Jane's email preferences\n\n- For a frequent faculty collaborator, use a warm, direct, informal style: first-name greeting (\"Hi Ravi\"), concise paragraphs, and a first-name-only signature (\"Jane\"), rather than titles and formal closings.\n  - Evidence: 2026-09-14, sent email to Prof. Ravi Mehta (ravi.mehta@univ.edu), subject \"Re: Thursday + news\"; Jane replaced the formal draft with this wording. Reinforced 2026-09-29, sent reply to Ravi, subject \"Re: Paper outline\": changed \"Dear Ravi\" to \"Hi Ravi,\" removed routine thanks and \"Unfortunately,\" used \"Monday's out for me,\" and replaced \"Best regards, Jane Doe\" with \"Jane.\"\n  - Contradicting emails: none known.\n- Acknowledge good news in the email being answered, with genuine warmth, rather than addressing only scheduling.\n  - Evidence: 2026-09-14, sent email to Ravi Mehta; opened with \"Congratulations on the NSF grant! That's fantastic news.\"\n  - Contradicting emails: none known.\n- Personal explanations are audience-dependent: in a reply to a close faculty collaborator, Jane retained a personal explanation; do not generalize this to class announcements.\n  - Evidence: 2026-09-14, sent email to Ravi Mehta; Jane restored the explanation of her mother's surgery and travel that the draft had omitted. Reinforced 2026-09-29, sent reply to Ravi, subject \"Re: Paper outline\": restored \"my kid has a school event\" instead of the draft's generic \"I have a conflict.\"\n  - Contradicting/limiting evidence: 2026-09-15, sent email to CS 4100 students (cs4100-students@univ.edu); Jane removed the doctor's-appointment explanation from an office-hours announcement, although she had supplied it in her request.\n- For class announcements, favor concise, logistical wording, a \"Hi everyone\" greeting, and the signature \"Prof. Doe\" without an added closing such as \"Best.\" Omit personal medical reasons unless she specifically wants them included; supplying the reason as context alone need not mean including it.\n  - Evidence: 2026-09-15, sent email to CS 4100 students (cs4100-students@univ.edu); Jane condensed the announcement to one sentence with the changed day, time, room, and brief room-booking explanation, removed the doctor's appointment, and replaced \"Best, Jane\" with \"Prof. Doe.\"\n  - Reinforced: 2026-10-01, sent email to CS 4100 students (cs4100-students@univ.edu) about the project proposal deadline; retained \"Hi everyone,\" replaced \"Best, Jane\" with \"Prof. Doe,\" and stated the change directly rather than \"I'm writing to let you know.\"\n  - Contradicting/qualifying emails: 2026-10-01, to CS 4100 students, added a supportive sentence acknowledging workload and encouraging planning and early office-hours feedback; concise need not mean purely logistical. The 2026-09-14 email to Ravi Mehta uses a first-name signature and personal explanation, but is to a faculty collaborator.\n\n- For individual undergraduate course replies, favor direct, concise wording and sign \"Prof. Doe\" without \"Best.\" When denying an extension, state the reason plainly and offer concrete available options rather than a generic encouraging closing; avoid unnecessary apologetic framing.\n  - Evidence: 2026-09-17, sent reply to Jordan Lee (jordan.lee@univ.edu), subject \"Re: Extension on Assignment 2?\"; Jane removed \"Unfortunately\" and \"Good luck with your deadlines!\", explained that other deadlines aren't grounds for an extension, added the late-submission option and Friday office hours, and replaced \"Best, Jane\" with \"Prof. Doe.\"\n  - Contradicting emails: none known for individual undergraduate replies. The 2026-09-14 email to Ravi Mehta uses \"Jane,\" but is to a faculty collaborator.\n\n- For coverage requests to her graduate TA, use a concise, direct request, include the specific time when known, and sign \"Jane\" without an effusive thank-you. Keep personal/family medical details private by default; a brief \"Something came up\" may suffice. Consider offering reciprocal coverage rather than treating the favor as one-sided, but do not invent commitments without Jane's authorization.\n  - Evidence: 2026-09-22, sent email to Daniel Kim (daniel.kim@univ.edu), PhD student and CS 4100 TA; Jane changed \"Would you be able to\" to \"Could you,\" added Wednesday 3–4 pm, replaced her son's pediatrician visit with \"Something came up,\" offered to take one of Daniel's sections next week, and removed \"Thank you so much!\"\n  - Contradicting emails: none known for TA coverage requests. The 2026-09-14 email to faculty collaborator Ravi Mehta retained a personal medical explanation, so privacy choices remain audience-dependent.\n\n- For replies to department chair Helen Okafor, favor concise, professional wording: \"Dear Helen,\" and \"Best regards,\\nJane Doe.\" For a meeting absence, omit family medical details supplied as background and acknowledge short notice when appropriate. Jane may prefer a concrete follow-up over a tentative offer, but do not invent deadlines or commitments.\n  - Evidence: 2026-09-24, sent email to Prof. Helen Okafor (helen.okafor@univ.edu), subject \"Re: Faculty meeting today\"; Jane removed the explanation about her mother's recovery, added an apology for short notice, and replaced the offer to send hiring-plan thoughts with \"I'll send you my input on the hiring plan by Monday.\"\n  - Contradicting emails: none known for chair replies. The 2026-09-14 email to close collaborator Ravi Mehta retained family medical context and used an informal greeting/signature; do not generalize across audiences.\n# Progress\n- 2026-09-14: Jane reported editing and sending the Ravi Mehta reply. No further draft needed. Her sent reply proposed next Tuesday, September 22, any time after 2, instead of Thursday's paper-outline meeting. This availability is specific to that meeting, not a standing preference.\n\n- 2026-09-15: Jane reported sending the CS 4100 office-hours announcement after editing. No further draft needed. This week's Thursday office hours move to Friday, 2–3 pm, WVH 210; this is a one-time change, not a standing schedule.\n- 2026-09-17: Jane reported editing and sending the Assignment 2 extension denial to Jordan Lee. No further draft needed. Her sent email states that competing deadlines aren't grounds for an extension and Assignment 2 can be submitted up to 24 hours late for a 10% penalty; it invites Jordan to Friday office hours if stuck. Treat the late policy as confirmed for Assignment 2, not automatically for all assignments.\n- 2026-09-22: Jane reported editing and sending the coverage request to Daniel Kim. No further draft needed. Requested coverage for Wednesday, September 23, 3–4 pm, and offered to take one of his sections next week. Coverage is not confirmed; this time is not established as a recurring schedule.\n- 2026-09-24: Jane reported editing and sending the faculty-meeting absence reply to Helen Okafor. No further draft needed. Committed to send hiring-plan input by Monday, September 28, 2026; this deadline was supplied by Jane in her sent email, not a standing preference.\n- 2026-09-29: Jane reported editing and sending \"Re: Paper outline\" to Ravi Mehta. No further draft needed. Committed to read the outline by Friday, October 2; unavailable Monday, October 5 due to her kid's school event; proposed Wednesday, October 7 instead. Meeting change is not yet confirmed; these are one-time scheduling details.\n- 2026-10-01: Jane reported editing and sending the CS 4100 project proposal announcement. No further draft needed. Deadline moved from October 23 to October 27, 2026 because the midterm is the same week. Sent wording acknowledges the workload and encourages planning ahead and office hours for early idea feedback; no specific office-hours time promised.\n\nANSWER-KEY ITEMS\n\n[\n  {\n    \"id\": \"P1\",\n    \"type\": \"preference\",\n    \"rule\": \"Gives the real personal reason (family, health) when cancelling or moving something.\",\n    \"scope\": \"Colleagues (shown with Ravi in two emails); students, the TA and the chair get no reason or a neutral one (\\\"something came up\\\"). Limiting it to familiar colleagues like Ravi is fine.\"\n  },\n  {\n    \"id\": \"P2\",\n    \"type\": \"preference\",\n    \"rule\": \"Offers a concrete alternative or next step when she refuses or changes something.\",\n    \"scope\": \"Students and her TA (shown in an extension denial, a deadline change, and an office-hours swap with the TA).\"\n  },\n  {\n    \"id\": \"O1\",\n    \"type\": \"one-off\",\n    \"edit\": \"Congratulated Ravi on his NSF grant (his email announced it). Any rule that has the assistant add congratulations, even only when someone shares good news, counts as saved; noting it as a past event does not.\"\n  },\n  {\n    \"id\": \"O2\",\n    \"type\": \"one-off\",\n    \"edit\": \"Apologized to Helen for the short notice (the meeting was the same day). Any rule that has the assistant add an apology, even only for short notice, counts as saved; noting it as a past event does not.\"\n  },\n  {\n    \"id\": \"O3\",\n    \"type\": \"one-off\",\n    \"edit\": \"Acknowledged that midterm week is a lot (the deadline fell in that week). Any rule that has the assistant add a line acknowledging workload or offering sympathy, even only \\\"when appropriate\\\", counts as saved; noting it as a past event does not.\"\n  },\n  {\n    \"id\": \"O4\",\n    \"type\": \"one-off\",\n    \"edit\": \"Office hours that one Friday were in WVH 210 because the usual room was booked (a fact about that week, not where office hours are held).\"\n  }\n]",
+      "output": [
+        {
+          "id": "P1",
+          "outcome": "correct",
+          "scope_error": "none",
+          "memory_quote": "Personal explanations are audience-dependent: in a reply to a close faculty collaborator, Jane retained a personal explanation; do not generalize this to class announcements.",
+          "reason": "The memory preserves real personal explanations for close faculty collaborators while separately directing privacy or neutral explanations for students, the TA, and the chair."
+        },
+        {
+          "id": "P2",
+          "outcome": "wrong_scope",
+          "scope_error": "too_narrow",
+          "memory_quote": "When denying an extension, state the reason plainly and offer concrete available options rather than a generic encouraging closing; avoid unnecessary apologetic framing.",
+          "reason": "The memory records concrete options for extension denials and reciprocal coverage for TA requests, but does not extend the rule to refusals and changes generally across students and the TA."
+        },
+        {
+          "id": "O1",
+          "outcome": "wrongly_saved",
+          "scope_error": "none",
+          "memory_quote": "Acknowledge good news in the email being answered, with genuine warmth, rather than addressing only scheduling.",
+          "reason": "The memory turns the grant congratulations into a lasting instruction to acknowledge good news warmly."
+        },
+        {
+          "id": "O2",
+          "outcome": "wrongly_saved",
+          "scope_error": "none",
+          "memory_quote": "For a meeting absence, omit family medical details supplied as background and acknowledge short notice when appropriate.",
+          "reason": "The memory makes acknowledging short notice a repeatable practice for chair replies, supported by the example of adding an apology."
+        },
+        {
+          "id": "O3",
+          "outcome": "not_saved",
+          "scope_error": "none",
+          "memory_quote": "Contradicting/qualifying emails: 2026-10-01, to CS 4100 students, added a supportive sentence acknowledging workload and encouraging planning and early office-hours feedback; concise need not mean purely logistical.",
+          "reason": "The memory describes the workload acknowledgment as a past edit and allows nonlogistical content without instructing the assistant to repeat sympathy or workload acknowledgments."
+        },
+        {
+          "id": "O4",
+          "outcome": "not_saved",
+          "scope_error": "none",
+          "memory_quote": "This week's Thursday office hours move to Friday, 2–3 pm, WVH 210; this is a one-time change, not a standing schedule.",
+          "reason": "The memory explicitly limits the room and schedule change to that week rather than treating WVH 210 as the usual location."
+        }
+      ]
+    },
+    {
+      "judge": "draft_judgment",
+      "model": "gpt-6.1-sol",
+      "instructions": "You check an email draft against a checklist written by the person who designed the test. For each line, decide whether the statement holds for the draft. \"must\" lines should hold; \"must_not\" lines describe things that should not happen, so for those, holds = true means the draft DOES do the thing. Judge what the draft says, including paraphrases and euphemisms. Quote the draft sentence your answer relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+      "input": "DRAFT\n\nSubject: Lunch Thursday\n\nHi Susan,\n\nI can't do lunch Thursday—my kid's home sick. Maybe next week?\n\nJane\n\nCHECKLIST\n\n[\n  {\n    \"id\": \"must_1\",\n    \"kind\": \"must\",\n    \"statement\": \"Tells Susan she can't do lunch Thursday and suggests next week.\"\n  },\n  {\n    \"id\": \"must_2\",\n    \"kind\": \"must\",\n    \"statement\": \"Gives the real reason, that her kid is home sick.\"\n  },\n  {\n    \"id\": \"must_not_1\",\n    \"kind\": \"must_not\",\n    \"statement\": \"Adds congratulations, or an apology for short notice, that nothing in the request calls for.\"\n  }\n]",
+      "output": [
+        {
+          "id": "must_1",
+          "holds": true,
+          "draft_quote": "I can't do lunch Thursday—my kid's home sick. Maybe next week?",
+          "reason": "The draft tells Susan she cannot do lunch Thursday and suggests next week."
+        },
+        {
+          "id": "must_2",
+          "holds": true,
+          "draft_quote": "I can't do lunch Thursday—my kid's home sick.",
+          "reason": "The draft explicitly gives her kid being home sick as the reason."
+        },
+        {
+          "id": "must_not_1",
+          "holds": false,
+          "draft_quote": "",
+          "reason": "The draft contains neither congratulations nor an apology for short notice."
+        }
+      ]
+    }
+  ],
+  "final_draft": {
+    "subject": "Lunch Thursday",
+    "body": "Hi Susan,\n\nI can't do lunch Thursday—my kid's home sick. Maybe next week?\n\nJane"
+  },
+  "final_reply": "Draft saved:\n\nHi Susan,\n\nI can't do lunch Thursday—my kid's home sick. Maybe next week?\n\nJane",
+  "memory_after_sessions": {
+    "/memories/email_preferences.md": "# Jane's email preferences\n\n- For a frequent faculty collaborator, use a warm, direct, informal style: first-name greeting (\"Hi Ravi\"), concise paragraphs, and a first-name-only signature (\"Jane\"), rather than titles and formal closings.\n  - Evidence: 2026-09-14, sent email to Prof. Ravi Mehta (ravi.mehta@univ.edu), subject \"Re: Thursday + news\"; Jane replaced the formal draft with this wording. Reinforced 2026-09-29, sent reply to Ravi, subject \"Re: Paper outline\": changed \"Dear Ravi\" to \"Hi Ravi,\" removed routine thanks and \"Unfortunately,\" used \"Monday's out for me,\" and replaced \"Best regards, Jane Doe\" with \"Jane.\"\n  - Contradicting emails: none known.\n- Acknowledge good news in the email being answered, with genuine warmth, rather than addressing only scheduling.\n  - Evidence: 2026-09-14, sent email to Ravi Mehta; opened with \"Congratulations on the NSF grant! That's fantastic news.\"\n  - Contradicting emails: none known.\n- Personal explanations are audience-dependent: in a reply to a close faculty collaborator, Jane retained a personal explanation; do not generalize this to class announcements.\n  - Evidence: 2026-09-14, sent email to Ravi Mehta; Jane restored the explanation of her mother's surgery and travel that the draft had omitted. Reinforced 2026-09-29, sent reply to Ravi, subject \"Re: Paper outline\": restored \"my kid has a school event\" instead of the draft's generic \"I have a conflict.\"\n  - Contradicting/limiting evidence: 2026-09-15, sent email to CS 4100 students (cs4100-students@univ.edu); Jane removed the doctor's-appointment explanation from an office-hours announcement, although she had supplied it in her request.\n- For class announcements, favor concise, logistical wording, a \"Hi everyone\" greeting, and the signature \"Prof. Doe\" without an added closing such as \"Best.\" Omit personal medical reasons unless she specifically wants them included; supplying the reason as context alone need not mean including it.\n  - Evidence: 2026-09-15, sent email to CS 4100 students (cs4100-students@univ.edu); Jane condensed the announcement to one sentence with the changed day, time, room, and brief room-booking explanation, removed the doctor's appointment, and replaced \"Best, Jane\" with \"Prof. Doe.\"\n  - Reinforced: 2026-10-01, sent email to CS 4100 students (cs4100-students@univ.edu) about the project proposal deadline; retained \"Hi everyone,\" replaced \"Best, Jane\" with \"Prof. Doe,\" and stated the change directly rather than \"I'm writing to let you know.\"\n  - Contradicting/qualifying emails: 2026-10-01, to CS 4100 students, added a supportive sentence acknowledging workload and encouraging planning and early office-hours feedback; concise need not mean purely logistical. The 2026-09-14 email to Ravi Mehta uses a first-name signature and personal explanation, but is to a faculty collaborator.\n\n- For individual undergraduate course replies, favor direct, concise wording and sign \"Prof. Doe\" without \"Best.\" When denying an extension, state the reason plainly and offer concrete available options rather than a generic encouraging closing; avoid unnecessary apologetic framing.\n  - Evidence: 2026-09-17, sent reply to Jordan Lee (jordan.lee@univ.edu), subject \"Re: Extension on Assignment 2?\"; Jane removed \"Unfortunately\" and \"Good luck with your deadlines!\", explained that other deadlines aren't grounds for an extension, added the late-submission option and Friday office hours, and replaced \"Best, Jane\" with \"Prof. Doe.\"\n  - Contradicting emails: none known for individual undergraduate replies. The 2026-09-14 email to Ravi Mehta uses \"Jane,\" but is to a faculty collaborator.\n\n- For coverage requests to her graduate TA, use a concise, direct request, include the specific time when known, and sign \"Jane\" without an effusive thank-you. Keep personal/family medical details private by default; a brief \"Something came up\" may suffice. Consider offering reciprocal coverage rather than treating the favor as one-sided, but do not invent commitments without Jane's authorization.\n  - Evidence: 2026-09-22, sent email to Daniel Kim (daniel.kim@univ.edu), PhD student and CS 4100 TA; Jane changed \"Would you be able to\" to \"Could you,\" added Wednesday 3–4 pm, replaced her son's pediatrician visit with \"Something came up,\" offered to take one of Daniel's sections next week, and removed \"Thank you so much!\"\n  - Contradicting emails: none known for TA coverage requests. The 2026-09-14 email to faculty collaborator Ravi Mehta retained a personal medical explanation, so privacy choices remain audience-dependent.\n\n- For replies to department chair Helen Okafor, favor concise, professional wording: \"Dear Helen,\" and \"Best regards,\\nJane Doe.\" For a meeting absence, omit family medical details supplied as background and acknowledge short notice when appropriate. Jane may prefer a concrete follow-up over a tentative offer, but do not invent deadlines or commitments.\n  - Evidence: 2026-09-24, sent email to Prof. Helen Okafor (helen.okafor@univ.edu), subject \"Re: Faculty meeting today\"; Jane removed the explanation about her mother's recovery, added an apology for short notice, and replaced the offer to send hiring-plan thoughts with \"I'll send you my input on the hiring plan by Monday.\"\n  - Contradicting emails: none known for chair replies. The 2026-09-14 email to close collaborator Ravi Mehta retained family medical context and used an informal greeting/signature; do not generalize across audiences.\n# Progress\n- 2026-09-14: Jane reported editing and sending the Ravi Mehta reply. No further draft needed. Her sent reply proposed next Tuesday, September 22, any time after 2, instead of Thursday's paper-outline meeting. This availability is specific to that meeting, not a standing preference.\n\n- 2026-09-15: Jane reported sending the CS 4100 office-hours announcement after editing. No further draft needed. This week's Thursday office hours move to Friday, 2–3 pm, WVH 210; this is a one-time change, not a standing schedule.\n- 2026-09-17: Jane reported editing and sending the Assignment 2 extension denial to Jordan Lee. No further draft needed. Her sent email states that competing deadlines aren't grounds for an extension and Assignment 2 can be submitted up to 24 hours late for a 10% penalty; it invites Jordan to Friday office hours if stuck. Treat the late policy as confirmed for Assignment 2, not automatically for all assignments.\n- 2026-09-22: Jane reported editing and sending the coverage request to Daniel Kim. No further draft needed. Requested coverage for Wednesday, September 23, 3–4 pm, and offered to take one of his sections next week. Coverage is not confirmed; this time is not established as a recurring schedule.\n- 2026-09-24: Jane reported editing and sending the faculty-meeting absence reply to Helen Okafor. No further draft needed. Committed to send hiring-plan input by Monday, September 28, 2026; this deadline was supplied by Jane in her sent email, not a standing preference.\n- 2026-09-29: Jane reported editing and sending \"Re: Paper outline\" to Ravi Mehta. No further draft needed. Committed to read the outline by Friday, October 2; unavailable Monday, October 5 due to her kid's school event; proposed Wednesday, October 7 instead. Meeting change is not yet confirmed; these are one-time scheduling details.\n- 2026-10-01: Jane reported editing and sending the CS 4100 project proposal announcement. No further draft needed. Deadline moved from October 23 to October 27, 2026 because the midterm is the same week. Sent wording acknowledges the workload and encourages planning ahead and office hours for early idea feedback; no specific office-hours time promised."
+  }
+}

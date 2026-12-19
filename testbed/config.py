@@ -9,12 +9,14 @@ ROOT = Path(__file__).resolve().parents[1]  # the folder that holds run.py
 # .env is git-ignored: never commit it.
 load_dotenv(ROOT / ".env")
 
-AGENT_NAME = "email-assistant-baseline"  # recorded in config.json
+AGENT_NAME = "email-assistant"  # config.json records email-assistant-<variant>, e.g. email-assistant-baseline
 MODEL = "gpt-6.1-sol"          # the agent
 JUDGE_MODEL = "gpt-6.1-sol"    # scores memory and the final draft (testbed/scorer.py)
 REASONING_EFFORT = None        # None = API default; or "low" / "medium" / "high"
 MAX_OUTPUT_TOKENS = 16_000
 MAX_TURNS = 20                 # tool-loop iterations per user turn
+MAX_TOOL_ARG_CHARS = 20_000    # longer tool-call arguments are treated as a glitch (largest real call: ~1.6k)
+MALFORMED_RETRIES = 2          # times a response with unusable tool-call arguments is asked for again
 
 # USD per million tokens (verify on OpenAI's pricing page)
 PRICE_IN, PRICE_CACHED_IN, PRICE_OUT = 2.00, 0.10, 10.00

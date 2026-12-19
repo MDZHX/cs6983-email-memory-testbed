@@ -3,13 +3,13 @@
 #   docker compose build
 #   docker compose run --rm testbed cases/disclosure_committee --validate
 #   docker compose run --rm testbed cases/disclosure_committee --runs 5
-#   docker compose run --rm --service-ports testbed cases/disclosure_committee --mode human --participant P01
+#   docker compose run --rm --service-ports testbed cases/disclosure_committee --mode human --participant P1-S1
 #   docker compose run --rm --entrypoint python testbed tests/test_offline.py
 # Everything runs through Docker: run.py and the tests refuse to start outside a container.
 services:
   testbed:
     build: .
-    image: cs6983-test-case-check
+    image: cs6983-email-memory-testbed
     env_file:
       - path: .env           # OPENAI_API_KEY (copy .env.example to .env); never committed
         required: false      # --validate and the offline tests work without a key

@@ -56,6 +56,14 @@ ASSUME INTERRUPTION: Your context window might be reset at any moment, so you ri
 
 # The docs suggest scoping what gets written ("Only write down information relevant to <topic>...").
 MEMORY_TOPIC = "Only write down information relevant to {first_name}'s email writing preferences in your memory system."
+# Final-baseline v1/v2: the same line, naming the task the assistant does (writing her emails) rather than
+# what we hope it learns (preferences). Under a preferences-only topic, a fact is saved only when it is
+# attached to an edit, so facts about people she never had to correct have nowhere to go.
+MEMORY_TOPIC_V1 = "Only write down information relevant to writing {first_name}'s emails in your memory system."
+# Final-baseline v2: a format line, not reasoning advice. A rule kept with its dated evidence makes a later
+# contradicting email something to log against the rule, rather than a separate "exception" note.
+MEMORY_EVIDENCE = ("For each preference you write down, list the emails it is based on (date and recipient) "
+                   "and any emails that contradict it.")
 
 
 def _size(n: int) -> str:

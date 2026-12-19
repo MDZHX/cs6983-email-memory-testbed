@@ -1,0 +1,47 @@
+{
+  "mode": "simulated_user",
+  "user": "scripted: requests, revisions and comments come from the case files",
+  "condition": "full",
+  "condition_description": "full case: starting memory, feedback rounds, final task",
+  "case": {
+    "id": "context_one_offs",
+    "folder": "cases/context_one_offs",
+    "sha256_of_folder": "52a3a37caacfeaee6155bdf9fcfe2f321e44d638f5f919ea20a3f92a59aa82cf"
+  },
+  "agent": {
+    "name": "email-assistant-baseline",
+    "variant": "baseline",
+    "loop": "testbed/agent.py run_turn",
+    "tools": {
+      "feedback": [
+        "memory",
+        "lookup_contact",
+        "save_draft"
+      ],
+      "final": [
+        "memory",
+        "lookup_contact",
+        "save_draft"
+      ]
+    },
+    "memory": "agent-managed /memories files",
+    "memory_instructions": "IMPORTANT: ALWAYS VIEW YOUR MEMORY DIRECTORY BEFORE DOING ANYTHING ELSE.\nMEMORY PROTOCOL:\n1. Use the `view` command of your `memory` tool to check for earlier progress.\n2. ... (work on the task) ...\n   - As you make progress, record status / progress / thoughts etc in your memory.\nASSUME INTERRUPTION: Your context window might be reset at any moment, so you risk losing any progress that is not recorded in your memory directory.\n\nOnly write down information relevant to {first_name}'s email writing preferences in your memory system."
+  },
+  "model": {
+    "id": "gpt-6.1-sol",
+    "reasoning_effort": null,
+    "max_output_tokens": 16000,
+    "api": "OpenAI Responses API, store=False"
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "code": "testbed/scorer.py"
+  },
+  "settings": {
+    "max_tool_loop_iterations": 20,
+    "feedback_sessions": 7
+  },
+  "started_at": "2026-12-12T20:50:42.222Z",
+  "finished_at": "2026-12-12T20:52:09.529Z",
+  "cost_usd": 0.0968
+}

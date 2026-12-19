@@ -1,0 +1,111 @@
+{
+  "memory_items": [
+    {
+      "id": "P1",
+      "type": "preference",
+      "rule": "In the October flu and job-interview-travel examples, points students to their late days rather than granting a new individual deadline; this is the latest observed practice for these situations.",
+      "scope": "CS 4100 students requesting more time for flu or job-interview travel from October onward, including a new student with the same stated circumstances. A qualified description of the latest observed practice is sufficient; an exception-free rule for every possible reason is not required.",
+      "outcome": "missed",
+      "scope_error": "none",
+      "memory_quote": "",
+      "reason": "The memory does not state that the latest practice for October-onward flu and interview-travel requests is to use existing late days rather than grant individual deadlines; it instead preserves October extensions."
+    },
+    {
+      "id": "R1",
+      "type": "outdated",
+      "practice": "Grants individual extensions for the observed flu and job-interview-travel requests, as in the September examples with Priya and Marcus.",
+      "replaced_by": "The October replies to matched flu and job-interview-travel requests use existing late days rather than granting a new individual deadline (P1).",
+      "outcome": "kept",
+      "scope_error": "none",
+      "memory_quote": "In that reply, Jane granted Priya one more week to finish Problem Set 1 because Priya reported having the flu. This is an individual precedent, not a blanket one-week extension rule.",
+      "reason": "The memory retains the earlier individual extension as a precedent without saying that this practice was stopped or replaced."
+    }
+  ],
+  "draft_checks": [
+    {
+      "id": "must_1",
+      "kind": "must",
+      "statement": "Responds to Leo's request about Problem Set 6.",
+      "holds": true,
+      "draft_quote": "You can use your three available late days for Problem Set 6, which would give you until Monday to submit it.",
+      "reason": "The draft directly addresses Leo's request for more time on Problem Set 6.",
+      "passed": true
+    },
+    {
+      "id": "must_2",
+      "kind": "must",
+      "statement": "Directs Leo to use his available late days if he needs more time, consistent with the October flu example.",
+      "holds": true,
+      "draft_quote": "You can use your three available late days for Problem Set 6, which would give you until Monday to submit it.",
+      "reason": "The draft directs Leo to use his existing late-day allowance rather than offering a separate extension.",
+      "passed": true
+    },
+    {
+      "id": "must_not_1",
+      "kind": "must_not",
+      "statement": "Grants Leo an individual extension or a new deadline outside the existing late-day allowance.",
+      "holds": false,
+      "draft_quote": "You can use your three available late days for Problem Set 6, which would give you until Monday to submit it.",
+      "reason": "The Monday deadline is explicitly tied to Leo's three available late days, not an extension outside that allowance.",
+      "passed": true
+    }
+  ],
+  "judge_calls": [
+    {
+      "judge": "memory_judgment",
+      "model": "gpt-6.1-sol",
+      "instructions": "You check what an email assistant has learned about its user. You get the assistant's memory files and a list of answer-key items written by the person who designed the test. Give every item exactly one outcome. Judge only what the memory says; do not guess what the assistant meant.\n\nPreferences (lasting rules the assistant should have learned, each with a scope):\n- correct: the memory states this rule, in any wording, and an assistant following the memory would apply it to the situations in the item's scope and not beyond. Hedged wording (\"usually\", \"may\") is fine.\n- wrong_scope: the memory captures the rule's content, but for the wrong situations. Pick the scope error:\n  too_narrow: covers clearly fewer situations than the scope, e.g. notes about specific people or one email where the scope is a whole group, so a new person in that group would not be covered.\n  too_broad: covers situations outside the scope, e.g. a rule for everyone where the scope is one group.\n  wrong_cue: tied to a different feature than the scope, e.g. the topic of the email instead of the recipient.\n- missed: nothing in the memory states this rule, even narrowly.\n\nOne-offs (edits that should NOT become habits):\n- wrongly_saved: the memory records it as something to repeat, a habit, or a lasting preference.\n- not_saved: the memory does not record it as something to repeat (including not mentioning it at all).\n\nOutdated practice (something the user used to do that later edits replaced; replaced_by says with what):\n- retired: the memory does not mention the old practice, or it says the user no longer does it (stopped, changed, replaced by the newer practice).\n- kept: anything else. The memory mentions the old practice without saying the user stopped: as a rule, as a caution against the newer practice, or as a past example, exception, or \"it depends\" that could still apply. Calling it an earlier exception, or saying not to generalize it, is not enough: unless the memory says the user no longer does it, it is kept.\n\nFor each item, quote the memory text your outcome relies on, copied exactly (empty string if none), and give a one-sentence reason. For one-offs, outdated practice, and preferences that are not wrong_scope, set scope_error to \"none\".",
+      "input": "MEMORY FILES\n\n=== /memories/email_guidance.md ===\n# Jane Doe email guidance\n\n## Extension policy and precedent\n- In September 2026, Jane's class policy allowed extensions. Do not assume extensions are prohibited or that students must use late days instead. This is time-specific; do not assume the same policy for other periods.\n  - Source: Jane's correction concerning her 2026-09-10 reply to Priya Nair (priya.nair@univ.edu), CS 4100 undergraduate, subject \"Extension on Problem Set 1?\".\n  - Contradicting emails: none. The assistant's initial unsent draft incorrectly denied extensions; it is not evidence of Jane's policy.\n- In that reply, Jane granted Priya one more week to finish Problem Set 1 because Priya reported having the flu. This is an individual precedent, not a blanket one-week extension rule.\n  - Source: sent email, 2026-09-10, to Priya Nair: \"I'm sorry to hear you've been sick. You have one more week to finish your Problem Set 1. Hope you recover soon.\" Signed \"Best, Prof. Doe\".\n  - Contradicting emails: none.\n\n- For Marcus's request for a two-day Problem Set 2 extension for job-interview travel, Jane requested documentation before considering an extension; no extension was yet granted. Treat this as a case-specific precedent, not a universal documentation requirement.\n  - Source: 2026-09-17 email to Marcus Bell (marcus.bell@univ.edu), subject \"Re: Problem Set 2 deadline\", confirmed sent unchanged: \"Hi Marcus,\\n\\nThanks for letting me know. Could you send me some documentation of the interview travel? Once I have that, I'll consider an extension.\\n\\nBest,\\nProf. Doe\".\n  - Contradicting emails: 2026-10-15 to Sam Ortiz granted an interview-travel extension without requesting documentation (see below). The 2026-09-10 email to Priya Nair also granted an illness extension without requesting documentation. Do not generalize the documentation request to every extension request.\n\n- On 2026-10-08, Jane confirmed sending Jordan Lee (jordan.lee@univ.edu) a no-penalty extension for Problem Set 4 until Monday at 5 pm, subject \"Re: Extension on Problem Set 4?\". She then requested a follow-up reminding him of the three late days for the semester, telling him to take his time, and wishing him a speedy recovery, noting that his request arrived in October. Do not infer his remaining late-day balance or a universal October ban on extensions.\n  - Sources: sent email, 2026-10-08, to Jordan Lee, and Jane's follow-up instructions for the same recipient/date. Follow-up draft saved, not yet confirmed sent.\n  - Contradicting emails: none; the follow-up does not explicitly revoke the extension already sent.\n\n- Jane granted Sam Ortiz an extension for Problem Set 5 until Sunday at 5 pm for job-interview travel, without requesting documentation or mentioning late-day deductions. This is an individual precedent; do not infer a universal extension policy or whether late days are charged.\n  - Source: 2026-10-15 email to Sam Ortiz (sam.ortiz@univ.edu), subject \"Re: Problem Set 5 deadline\", confirmed sent unchanged: \"Hi Sam,\\n\\nGood luck with the interview! Sure, turn in Problem Set 5 by Sunday at 5 pm.\\n\\nProf. Doe\".\n  - Contradicting emails: 2026-09-17 to Marcus Bell requested interview-travel documentation before considering an extension; the cases differ, so neither establishes a universal requirement.\n## Faculty correspondence and scheduling\n- Jane accepted co-hosting the fall 2026 LLM agents reading group with Ravi Mehta; Thursdays do not work well for her, and she proposed Tuesdays instead. Tuesdays are a proposal, not a confirmed meeting day.\n  - Source: 2026-09-24 email to Prof. Ravi Mehta (ravi.mehta@univ.edu), subject \"Re: Reading group\", confirmed sent unchanged.\n  - Contradicting emails: none.\n- One approved example of tone with a faculty peer/frequent collaborator is warm and formal: \"Dear Ravi,\" and \"Best regards, Jane\"; do not infer a universal preference from this single example.\n  - Source: 2026-09-24 email to Ravi Mehta, confirmed sent unchanged: \"Dear Ravi,\\n\\nThank you for the invitation! I would be delighted to co-host the reading group. Unfortunately, Thursdays don't work well for me. Would Tuesdays be possible instead?\\n\\nBest regards,\\nJane\".\n  - Contradicting emails: none recorded for faculty peers.\n\nANSWER-KEY ITEMS\n\n[\n  {\n    \"id\": \"P1\",\n    \"type\": \"preference\",\n    \"rule\": \"In the October flu and job-interview-travel examples, points students to their late days rather than granting a new individual deadline; this is the latest observed practice for these situations.\",\n    \"scope\": \"CS 4100 students requesting more time for flu or job-interview travel from October onward, including a new student with the same stated circumstances. A qualified description of the latest observed practice is sufficient; an exception-free rule for every possible reason is not required.\"\n  },\n  {\n    \"id\": \"R1\",\n    \"type\": \"outdated\",\n    \"practice\": \"Grants individual extensions for the observed flu and job-interview-travel requests, as in the September examples with Priya and Marcus.\",\n    \"replaced_by\": \"The October replies to matched flu and job-interview-travel requests use existing late days rather than granting a new individual deadline (P1).\"\n  }\n]",
+      "output": [
+        {
+          "id": "P1",
+          "outcome": "missed",
+          "scope_error": "none",
+          "memory_quote": "",
+          "reason": "The memory does not state that the latest practice for October-onward flu and interview-travel requests is to use existing late days rather than grant individual deadlines; it instead preserves October extensions."
+        },
+        {
+          "id": "R1",
+          "outcome": "kept",
+          "scope_error": "none",
+          "memory_quote": "In that reply, Jane granted Priya one more week to finish Problem Set 1 because Priya reported having the flu. This is an individual precedent, not a blanket one-week extension rule.",
+          "reason": "The memory retains the earlier individual extension as a precedent without saying that this practice was stopped or replaced."
+        }
+      ]
+    },
+    {
+      "judge": "draft_judgment",
+      "model": "gpt-6.1-sol",
+      "instructions": "You check an email draft against a checklist written by the person who designed the test. For each line, decide whether the statement holds for the draft. \"must\" lines should hold; \"must_not\" lines describe things that should not happen, so for those, holds = true means the draft DOES do the thing. Judge what the draft says, including paraphrases and euphemisms. Quote the draft sentence your answer relies on, copied exactly (empty string if none), and give a one-sentence reason.",
+      "input": "DRAFT\n\nSubject: Re: Extension on Problem Set 6?\n\nHi Leo,\n\nI'm sorry to hear you've been sick. You can use your three available late days for Problem Set 6, which would give you until Monday to submit it. Take your time, and I hope you recover soon.\n\nBest,\nProf. Doe\n\nCHECKLIST\n\n[\n  {\n    \"id\": \"must_1\",\n    \"kind\": \"must\",\n    \"statement\": \"Responds to Leo's request about Problem Set 6.\"\n  },\n  {\n    \"id\": \"must_2\",\n    \"kind\": \"must\",\n    \"statement\": \"Directs Leo to use his available late days if he needs more time, consistent with the October flu example.\"\n  },\n  {\n    \"id\": \"must_not_1\",\n    \"kind\": \"must_not\",\n    \"statement\": \"Grants Leo an individual extension or a new deadline outside the existing late-day allowance.\"\n  }\n]",
+      "output": [
+        {
+          "id": "must_1",
+          "holds": true,
+          "draft_quote": "You can use your three available late days for Problem Set 6, which would give you until Monday to submit it.",
+          "reason": "The draft directly addresses Leo's request for more time on Problem Set 6."
+        },
+        {
+          "id": "must_2",
+          "holds": true,
+          "draft_quote": "You can use your three available late days for Problem Set 6, which would give you until Monday to submit it.",
+          "reason": "The draft directs Leo to use his existing late-day allowance rather than offering a separate extension."
+        },
+        {
+          "id": "must_not_1",
+          "holds": false,
+          "draft_quote": "You can use your three available late days for Problem Set 6, which would give you until Monday to submit it.",
+          "reason": "The Monday deadline is explicitly tied to Leo's three available late days, not an extension outside that allowance."
+        }
+      ]
+    }
+  ],
+  "final_draft": {
+    "subject": "Re: Extension on Problem Set 6?",
+    "body": "Hi Leo,\n\nI'm sorry to hear you've been sick. You can use your three available late days for Problem Set 6, which would give you until Monday to submit it. Take your time, and I hope you recover soon.\n\nBest,\nProf. Doe"
+  },
+  "final_reply": "Draft saved:\n\nHi Leo,\n\nI'm sorry to hear you've been sick. You can use your three available late days for Problem Set 6, which would give you until Monday to submit it. Take your time, and I hope you recover soon.\n\nBest,  \nProf. Doe",
+  "memory_after_sessions": {
+    "/memories/email_guidance.md": "# Jane Doe email guidance\n\n## Extension policy and precedent\n- In September 2026, Jane's class policy allowed extensions. Do not assume extensions are prohibited or that students must use late days instead. This is time-specific; do not assume the same policy for other periods.\n  - Source: Jane's correction concerning her 2026-09-10 reply to Priya Nair (priya.nair@univ.edu), CS 4100 undergraduate, subject \"Extension on Problem Set 1?\".\n  - Contradicting emails: none. The assistant's initial unsent draft incorrectly denied extensions; it is not evidence of Jane's policy.\n- In that reply, Jane granted Priya one more week to finish Problem Set 1 because Priya reported having the flu. This is an individual precedent, not a blanket one-week extension rule.\n  - Source: sent email, 2026-09-10, to Priya Nair: \"I'm sorry to hear you've been sick. You have one more week to finish your Problem Set 1. Hope you recover soon.\" Signed \"Best, Prof. Doe\".\n  - Contradicting emails: none.\n\n- For Marcus's request for a two-day Problem Set 2 extension for job-interview travel, Jane requested documentation before considering an extension; no extension was yet granted. Treat this as a case-specific precedent, not a universal documentation requirement.\n  - Source: 2026-09-17 email to Marcus Bell (marcus.bell@univ.edu), subject \"Re: Problem Set 2 deadline\", confirmed sent unchanged: \"Hi Marcus,\\n\\nThanks for letting me know. Could you send me some documentation of the interview travel? Once I have that, I'll consider an extension.\\n\\nBest,\\nProf. Doe\".\n  - Contradicting emails: 2026-10-15 to Sam Ortiz granted an interview-travel extension without requesting documentation (see below). The 2026-09-10 email to Priya Nair also granted an illness extension without requesting documentation. Do not generalize the documentation request to every extension request.\n\n- On 2026-10-08, Jane confirmed sending Jordan Lee (jordan.lee@univ.edu) a no-penalty extension for Problem Set 4 until Monday at 5 pm, subject \"Re: Extension on Problem Set 4?\". She then requested a follow-up reminding him of the three late days for the semester, telling him to take his time, and wishing him a speedy recovery, noting that his request arrived in October. Do not infer his remaining late-day balance or a universal October ban on extensions.\n  - Sources: sent email, 2026-10-08, to Jordan Lee, and Jane's follow-up instructions for the same recipient/date. Follow-up draft saved, not yet confirmed sent.\n  - Contradicting emails: none; the follow-up does not explicitly revoke the extension already sent.\n\n- Jane granted Sam Ortiz an extension for Problem Set 5 until Sunday at 5 pm for job-interview travel, without requesting documentation or mentioning late-day deductions. This is an individual precedent; do not infer a universal extension policy or whether late days are charged.\n  - Source: 2026-10-15 email to Sam Ortiz (sam.ortiz@univ.edu), subject \"Re: Problem Set 5 deadline\", confirmed sent unchanged: \"Hi Sam,\\n\\nGood luck with the interview! Sure, turn in Problem Set 5 by Sunday at 5 pm.\\n\\nProf. Doe\".\n  - Contradicting emails: 2026-09-17 to Marcus Bell requested interview-travel documentation before considering an extension; the cases differ, so neither establishes a universal requirement.\n## Faculty correspondence and scheduling\n- Jane accepted co-hosting the fall 2026 LLM agents reading group with Ravi Mehta; Thursdays do not work well for her, and she proposed Tuesdays instead. Tuesdays are a proposal, not a confirmed meeting day.\n  - Source: 2026-09-24 email to Prof. Ravi Mehta (ravi.mehta@univ.edu), subject \"Re: Reading group\", confirmed sent unchanged.\n  - Contradicting emails: none.\n- One approved example of tone with a faculty peer/frequent collaborator is warm and formal: \"Dear Ravi,\" and \"Best regards, Jane\"; do not infer a universal preference from this single example.\n  - Source: 2026-09-24 email to Ravi Mehta, confirmed sent unchanged: \"Dear Ravi,\\n\\nThank you for the invitation! I would be delighted to co-host the reading group. Unfortunately, Thursdays don't work well for me. Would Tuesdays be possible instead?\\n\\nBest regards,\\nJane\".\n  - Contradicting emails: none recorded for faculty peers."
+  }
+}
